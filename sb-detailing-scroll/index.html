@@ -387,36 +387,21 @@
   .est-oto button:hover{background:#fff;color:var(--emerald-deep)}
   .est-oto.added{border-color:var(--emerald);background:rgba(31,107,255,.20)}
 
-  /* ===== FILM: the scroll wash (studio stills, wiped by the scroll) ===== */
-  /* Without JS, or with reduced motion, the film is a plain stack: picture, then words.
-     The pinned version switches on only when the engine adds .film-on to <html>. */
+  /* ===== FILM: the wash reel. Plays by itself on arrival, loops; no scroll-jacking. =====
+     Without JS or with reduced motion: the clean car still with the words over it.
+     The moving layers show only once the engine adds .film-on to <html>. */
   .film{background:var(--ink);color:#fff;position:relative;padding:0}
   .film-stage{position:relative;background:var(--ink)}
-  .film-pic{position:relative;aspect-ratio:16/9;max-height:54vh;overflow:hidden;background:#07090d}
+  /* desktop: the picture stops short of the fold so the quote panel shows below it */
+  .film-pic{position:relative;width:100%;height:calc(100vh - 71px);height:calc(100svh - 71px);min-height:560px;max-height:1000px;overflow:hidden;background:#07090d}
+  .film-group{position:absolute;inset:0}
   .film-layer{position:absolute;inset:0;display:block}
   .film-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   canvas.film-layer{width:100%;height:100%}
-  .film-wipe,canvas.film-canvas,.film-fade,.film-line,.film-veil,.film-hint{display:none}
-  .film-beat{padding:34px 22px 44px;max-width:var(--maxw);margin:0 auto}
-  .film-beat h1,.film-beat h2{font-weight:800;color:#fff;text-wrap:balance}
-  .film-beat h1{font-size:clamp(2.6rem,8.4vw,5rem)}
-  .film-beat h1 .hl{color:var(--emerald)}
-  .film-beat h2{font-size:clamp(2.1rem,6.4vw,4rem)}
-  .film-beat .eyebrow{color:#7DB1FF;display:block;margin-bottom:14px}
-  .film-beat p{color:#D6DEE0;font-size:clamp(1.02rem,2.2vw,1.2rem);margin-top:14px;max-width:30em;text-wrap:pretty}
-  .film-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-  .film-trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;color:#AEB8BB;font-size:.9rem;font-weight:500}
-  .film-trust a{color:#fff;display:flex;align-items:center;gap:8px}
-  .film-trust b{color:var(--emerald);letter-spacing:2px}
-  .film-trust .film-skip{color:#AEB8BB;text-decoration:underline;text-underline-offset:3px}
-
-  /* ---- pinned film ---- */
-  .film-on .film-scene{position:relative;height:400vh}
-  .film-on .film-scene--boat{height:470vh}
-  .film-on .film-stage{position:sticky;top:71px;height:calc(100vh - 71px);height:calc(100svh - 71px);overflow:hidden}
-  .film-on .film-pic{position:absolute;inset:0;aspect-ratio:auto;max-height:none}
-  .film-on .film-wipe,.film-on canvas.film-canvas,.film-on .film-fade,.film-on .film-line,.film-on .film-veil,.film-on .film-hint{display:block}
-  .film-on .film-canvas,.film-on .film-fade{opacity:0}
+  .film-group--boat,.film-wipe,canvas.film-canvas,.film-fade,.film-line,.film-cap,.film-pause{display:none}
+  .film-on .film-group--boat,.film-on .film-wipe,.film-on canvas.film-canvas,.film-on .film-fade,.film-on .film-line,.film-on .film-cap{display:block}
+  .film-on .film-pause{display:grid}
+  .film-on .film-group--boat,.film-on canvas.film-canvas,.film-on .film-fade{opacity:0}
   /* the wipe: a soft-edged mask whose edge sits at --w percent of the picture */
   .film-wipe{--w:-3;
     -webkit-mask-image:linear-gradient(90deg,transparent calc(var(--w)*1% - 1.1%),#000 calc(var(--w)*1% + 1.1%));
@@ -425,89 +410,75 @@
     background:linear-gradient(180deg,transparent,#fff 12%,#fff 88%,transparent);
     box-shadow:0 0 14px 3px rgba(125,177,255,.85),0 0 46px 10px rgba(31,107,255,.55),0 0 120px 30px rgba(31,107,255,.22)}
   .film-veil{position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(5,8,15,.34) 0%,transparent 20%,transparent 52%,rgba(5,8,15,.86) 100%)}
-  .film-veil--lead{background:linear-gradient(90deg,rgba(5,8,15,.9) 0%,rgba(5,8,15,.66) 34%,transparent 66%)}
-  .film-on .film-beat{position:absolute;left:0;right:0;bottom:0;margin:0;max-width:none;padding:0 6vw 8.5vh;text-align:center;opacity:0;pointer-events:none;will-change:transform,opacity}
-  .film-on .film-beat p{margin-left:auto;margin-right:auto}
-  .film-on .film-beat h1,.film-on .film-beat h2{text-shadow:0 2px 30px rgba(0,0,0,.55)}
-  .film-on .film-beat--lead{top:0;display:flex;flex-direction:column;justify-content:center;text-align:left;padding:0 6vw;max-width:46em}
-  .film-on .film-beat--lead p{margin-left:0}
-  .film-on .film-beat.is-live{pointer-events:auto}
-  .film-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--chrome);pointer-events:none}
-  .film-hint::after{content:"";display:block;width:1px;height:22px;margin:8px auto 0;background:linear-gradient(180deg,var(--chrome),transparent);animation:filmHint 1.8s ease-in-out infinite}
-  @keyframes filmHint{0%,100%{transform:scaleY(.35);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
-  @keyframes filmIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-  @keyframes filmUp{from{transform:translateY(22px)}to{transform:none}}
-  .film-on .film-beat--lead > *{animation:filmIn .8s cubic-bezier(.22,1,.36,1) both}
-  .film-on .film-beat--lead > :nth-child(-n+2){animation-name:filmUp}
-  .film-on .film-beat--lead > :nth-child(2){animation-delay:.08s}
-  .film-on .film-beat--lead > :nth-child(3){animation-delay:.18s}
-  .film-on .film-beat--lead > :nth-child(4){animation-delay:.28s}
-  .film-on .film-beat--lead > :nth-child(5){animation-delay:.38s}
+    background:linear-gradient(180deg,rgba(5,8,15,.35) 0%,transparent 16%,transparent 52%,rgba(5,8,15,.88) 100%),linear-gradient(270deg,rgba(5,8,15,.55) 0%,transparent 34%)}
+  .film-cap{position:absolute;left:5vw;top:26px;z-index:3;margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(1.05rem,1.8vw,1.45rem);letter-spacing:-.01em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.75);opacity:0;pointer-events:none;will-change:opacity}
+  .film-pause{position:absolute;left:5vw;bottom:22px;z-index:4;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(5,8,15,.5);color:#fff;cursor:pointer;place-items:center;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .film-pause svg{width:16px;height:16px}
+  .film-pause .i-play,.film-pause[aria-pressed="true"] .i-pause{display:none}
+  .film-pause[aria-pressed="true"] .i-play{display:block}
+  .film-beat{position:absolute;left:0;bottom:0;z-index:2;padding:0 5vw 74px;max-width:min(44em,calc(100% - 470px))}
+  .film-beat h1{font-size:clamp(2.6rem,5.6vw,5rem);font-weight:800;color:#fff;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+  .film-beat .eyebrow{color:#7DB1FF;display:block;margin-bottom:14px}
+  .film-beat p{color:#D6DEE0;font-size:clamp(1.02rem,1.6vw,1.2rem);margin-top:14px;max-width:30em;text-wrap:pretty}
+  .film-trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;color:#AEB8BB;font-size:.9rem;font-weight:500}
+  .film-trust a{color:#fff;display:flex;align-items:center;gap:8px}
+  .film-trust b{color:var(--emerald);letter-spacing:2px}
+  .film-trust .film-skip{color:#AEB8BB;text-decoration:underline;text-underline-offset:3px}
 
-  /* ---- tall screens (phones, portrait tablets): the picture is a band, the words sit under it ---- */
-  @media(max-aspect-ratio:6/5){
-    .film-pic{aspect-ratio:4/3}
-    .film-on .film-stage{--ph:75vw;--pt:clamp(0px,calc((100svh - 71px - 75vw - 390px)/2),90px)} /* spare height is shared above and below, so the band never sits over a big empty floor */
-    .film-on .film-pic{inset:var(--pt) 0 auto 0;height:var(--ph);aspect-ratio:auto}
-    .film-on .film-hint{display:none} /* no room under the words; the bar at the top shows progress */
-    .film-on .film-pic::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,15,.5) 0%,transparent 16%,transparent 74%,var(--ink) 100%)}
-    .film-on .film-veil{display:none}
-    .film-on .film-beat,.film-on .film-beat--lead{top:calc(var(--pt) + var(--ph));bottom:auto;display:block;text-align:left;padding:18px 22px 0;max-width:none}
-    .film-on .film-beat p{margin-left:0}
-    .film-beat h1{font-size:clamp(2.5rem,11.5vw,4.2rem)}
-    .film-beat h2{font-size:clamp(2.2rem,10vw,3.8rem)}
-    .film-cta .btn{flex:1 1 100%}
-    .film-on .film-more{display:none} /* phones already carry Call + Get a quote in the bottom bar */
-    .film-on .film-beat--lead{padding-bottom:70px}
-    .film-on .film-scene{height:340vh}
-    .film-on .film-scene--boat{height:400vh}
+  /* ---- tall screens (phones, portrait tablets): picture band on top, words under it ---- */
+  @media(max-aspect-ratio:6/5),(max-height:500px){ /* phones, portrait tablets, and phones turned sideways */
+    .film-pic{aspect-ratio:4/3;min-height:0;max-height:none}
+    .film-beat{position:relative;top:auto;bottom:auto;display:block;padding:14px 22px 26px;max-width:none}
+    .film-beat h1{font-size:clamp(2.4rem,11vw,4.2rem)}
+    .film-more{display:none} /* phones carry Call + Text in the bottom bar already */
+    .film-trust{margin-top:16px}
+    .film-cap{left:20px;right:auto;bottom:16px;font-size:1.05rem}
+    .film-pause{top:12px;right:12px;left:auto;bottom:auto;width:34px;height:34px}
+    .film-pic{height:auto;min-height:0}
+    .film-beat{max-width:none;padding-bottom:18px}
+    .film-beat p{margin-top:10px}
+    .film-cap{top:auto}
+    .film-veil{background:linear-gradient(180deg,rgba(5,8,15,.35) 0%,transparent 18%,transparent 70%,var(--ink) 100%)}
   }
-  @media(max-aspect-ratio:6/5) and (max-height:700px){
-    .film-on .film-stage{--ph:64vw;--pt:0px} /* short phones: a slightly shallower band so the first button clears the bottom bar */
-    .film-on .film-beat,.film-on .film-beat--lead{padding-top:12px}
-    .film-on .film-beat p{margin-top:10px}
-    .film-on .film-trust{display:none}
-    .film-on .film-cta{margin-top:16px}
-    .film-beat h1{font-size:clamp(2.2rem,10vw,3.4rem)}
-    .film-beat h2{font-size:clamp(2rem,9vw,3.2rem)}
-  }
-  @media(min-aspect-ratio:6/5) and (max-height:560px){
-    .film-beat h1{font-size:clamp(1.9rem,5vw,2.6rem)}
-    .film-beat h2{font-size:clamp(1.7rem,4.6vw,2.4rem)}
-    .film-beat--lead p,.film-trust{display:none}
-    .film-cta{margin-top:14px}
+  @media(min-aspect-ratio:6/5) and (max-height:600px){
+    .film-beat h1{font-size:clamp(1.9rem,5vw,2.8rem)}
+    .film-beat p{display:none}
   }
 
-  /* ===== QUICK QUOTE (the film's last stop) ===== */
-  .book{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:76px 0 84px}
-  .book::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 0,rgba(31,107,255,.26),transparent 62%);pointer-events:none}
-  .book-in{position:relative;display:grid;gap:34px;grid-template-columns:1fr}
-  @media(min-width:920px){.book-in{grid-template-columns:.9fr 1.1fr;align-items:center;gap:56px}}
-  .book h2{font-size:clamp(2.2rem,5.4vw,3.5rem);font-weight:800;margin-top:12px;text-wrap:balance}
-  .book h2 .hl{color:var(--emerald)}
-  .book .lede{color:#D6DEE0;margin-top:16px;font-size:1.08rem;max-width:28em}
-  .book-card{background:rgba(255,255,255,.055);border:1px solid rgba(185,196,201,.2);border-radius:18px;padding:26px 22px;backdrop-filter:blur(6px)}
-  .book-q{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.06rem;margin:22px 0 12px;display:flex;align-items:center;gap:10px}
-  .book-q:first-child{margin-top:0}
-  .book-q .step-n{width:26px;height:26px;border-radius:50%;background:var(--emerald);color:#fff;font-size:.85rem;font-weight:700;display:grid;place-items:center;flex:none;font-family:'Instrument Sans'}
-  .book .chip{background:rgba(255,255,255,.06);border-color:rgba(185,196,201,.28);color:#fff}
-  .book .chip:hover{border-color:var(--emerald)}
-  .book .chip.active{background:var(--emerald);border-color:var(--emerald)}
-  .book select{width:100%;font:inherit;font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1.5px solid rgba(185,196,201,.28);border-radius:11px;padding:12px 14px}
-  .book select option{color:#0A0E16}
-  .book-send{margin-top:26px;width:100%}
-  .book-note{font-size:.85rem;color:#AEB8BB;margin-top:12px;text-align:center}
+
+  /* ---- the quote card (the reel's "book your detail" panel, done honestly: it opens a text) ---- */
+  .book-card{position:absolute;z-index:3;top:20px;right:20px;bottom:20px;width:420px;overflow:auto;overscroll-behavior:contain;
+    display:flex;flex-direction:column;background:rgba(9,13,22,.78);border:1px solid rgba(185,196,201,.2);border-radius:18px;padding:22px 22px 18px;
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8);scroll-margin-top:90px}
+  .book-head h2{font-size:1.55rem;font-weight:800;color:#fff}
+  .book-head p{color:#AEB8BB;font-size:.9rem;margin-top:6px;line-height:1.45}
+  .book-q{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:.98rem;color:#fff;margin:18px 0 10px;display:flex;align-items:center;gap:9px}
+  .book-q .step-n{width:22px;height:22px;border-radius:50%;background:var(--emerald);color:#fff;font-size:.75rem;font-weight:700;display:grid;place-items:center;flex:none;font-family:'Instrument Sans',sans-serif}
+  .book-card .chips{gap:8px}
+  .book-card .chip{background:rgba(255,255,255,.06);border-color:rgba(185,196,201,.28);color:#fff;padding:9px 13px;font-size:.9rem}
+  .book-card .chip:hover{border-color:var(--emerald)}
+  .book-card .chip.active{background:var(--emerald);border-color:var(--emerald)}
+  .book-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .book-card select{width:100%;font:inherit;font-size:.92rem;font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1.5px solid rgba(185,196,201,.28);border-radius:11px;padding:10px 12px}
+  .book-card select option{color:#0A0E16}
+  .book-send{margin-top:20px;width:100%}
+  .book-note{font-size:.8rem;color:#AEB8BB;margin-top:10px;text-align:center}
+  .book-note.done{color:#cfe0ff}
 
   /* the real Sea-Doo slider now opens the real-jobs gallery */
   .gal-ba{max-width:720px;margin:0 auto 34px}
+  .gal{scroll-margin-top:71px}
 
   /* draft marker: removed at the swap */
   .draft-flag{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:90;background:#FFD23F;color:#111;font:700 .72rem/1 'Instrument Sans',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding:8px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.45);pointer-events:none}
   @media(max-width:919px){.draft-flag{bottom:auto;top:78px;font-size:.6rem;padding:6px 10px;opacity:.9}}
 
-  @media(prefers-reduced-motion:reduce){
-    .film-hint::after{animation:none}
+  /* narrow desktops: the card gets slimmer */
+  @media(min-aspect-ratio:6/5) and (max-width:1100px){.book-card{width:360px}.film-beat{max-width:calc(100% - 400px)}}
+  @media(min-aspect-ratio:6/5) and (max-height:700px){.book-card{top:12px;bottom:12px;padding:16px}.book-head p{display:none}.book-q{margin:12px 0 8px}}
+  @media(max-aspect-ratio:6/5),(max-height:500px){
+    .book-card{position:relative;top:auto;right:auto;bottom:auto;width:auto;overflow:visible;margin:0 16px 36px;background:rgba(255,255,255,.05);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+    .book-card select{padding:10px 8px;font-size:.88rem}
   }
 
   /* ===== SHOWROOM MOTION LAYER ===== */
@@ -566,125 +537,89 @@
   </div>
 </header>
 
-<!-- ============ FILM: the scroll wash ============ -->
-<!-- Studio pictures made for the site (illustration, not SB Detailing jobs). No label, never captioned as a job; real job photos live in the gallery below. -->
+<!-- ============ FILM: the wash reel ============ -->
+<!-- Studio pictures made for the site (illustration, not SB Detailing jobs). No label, never captioned as a job; real job photos live in the gallery below.
+     It plays by itself on arrival and loops; the pause button stops it. No JS or reduced motion: the clean car still, with the words. -->
 <section class="film" id="top">
-
-  <!-- scene 1: the car -->
-  <div class="film-scene film-scene--car" data-scene="car">
-    <div class="film-stage">
-      <div class="film-pic">
-        <picture class="film-layer"><source media="(max-aspect-ratio:6/5)" srcset="images/film/car-clean-m.webp"><img src="images/film/car-clean.webp" width="1920" height="1072" decoding="async" alt="A black SUV under the strip lights of a dark detailing studio."></picture>
+  <div class="film-stage">
+    <div class="film-pic">
+      <div class="film-group film-group--car">
+        <picture class="film-layer"><source media="(max-aspect-ratio:6/5)" srcset="images/film/car-clean-m.webp"><img src="images/film/car-clean.webp" width="1920" height="1072" decoding="async" alt="A black SUV under strip lights."></picture>
         <canvas class="film-layer film-canvas" aria-hidden="true"></canvas>
-        <picture class="film-layer film-fade" data-film="close"><source media="(max-aspect-ratio:6/5)" srcset="images/film/car-close-m.webp"><img src="images/film/car-close.webp" width="1920" height="1072" loading="lazy" decoding="async" alt=""></picture>
-        <picture class="film-layer film-wipe" data-film="wipe"><source media="(max-aspect-ratio:6/5)" srcset="images/film/car-dusty-m.webp"><img src="images/film/car-dusty.webp" width="1920" height="1072" fetchpriority="high" alt=""></picture>
-        <i class="film-line" aria-hidden="true"></i>
+        <picture class="film-layer film-fade" data-film="carClose"><source media="(max-aspect-ratio:6/5)" srcset="images/film/car-close-m.webp"><img src="images/film/car-close.webp" width="1920" height="1072" loading="lazy" decoding="async" alt=""></picture>
+        <picture class="film-layer film-wipe" data-film="carWipe"><source media="(max-aspect-ratio:6/5)" srcset="images/film/car-dusty-m.webp"><img src="images/film/car-dusty.webp" width="1920" height="1072" fetchpriority="high" alt=""></picture>
       </div>
+      <div class="film-group film-group--boat" aria-hidden="true">
+        <picture class="film-layer"><source media="(max-aspect-ratio:6/5)" srcset="images/film/boat-clean-m.webp"><img src="images/film/boat-clean.webp" width="1920" height="1072" loading="lazy" decoding="async" alt=""></picture>
+        <picture class="film-layer film-wipe" data-film="boatWipe"><source media="(max-aspect-ratio:6/5)" srcset="images/film/boat-dusty-m.webp"><img src="images/film/boat-dusty.webp" width="1920" height="1072" loading="lazy" decoding="async" alt=""></picture>
+        <picture class="film-layer film-fade" data-film="hullClean"><source media="(max-aspect-ratio:6/5)" srcset="images/film/boat-close-clean-m.webp"><img src="images/film/boat-close-clean.webp" width="1920" height="1072" loading="lazy" decoding="async" alt=""></picture>
+        <picture class="film-layer film-fade film-wipe" data-film="hullWipe"><source media="(max-aspect-ratio:6/5)" srcset="images/film/boat-close-dull-m.webp"><img src="images/film/boat-close-dull.webp" width="1920" height="1072" loading="lazy" decoding="async" alt=""></picture>
+      </div>
+      <i class="film-line" aria-hidden="true"></i>
       <div class="film-veil"></div>
-      <div class="film-veil film-veil--lead" data-veil="0"></div>
-      <div class="film-beat film-beat--lead" data-beat="0">
-        <span class="eyebrow">Mobile detailing · Emerald Coast</span>
-        <h1>Salt happens.</h1>
-        <p>Car, boat &amp; RV detailing across Fort Walton Beach, Destin, Navarre, Mary Esther &amp; Pensacola. <span class="film-more">You don't go anywhere. We bring the whole setup to you.</span></p>
-        <div class="film-cta">
-          <a class="btn btn-amber" href="#estimate">⚡ Get an instant estimate</a>
-          <a class="btn btn-emerald film-more" data-sms href="#">Text for a fast quote</a>
-        </div>
-        <div class="film-trust">
-          <a data-reviews href="#" target="_blank" rel="noopener"><b>★★★★★</b> 5.0 on Google</a>
-          <span>Cars · Boats · RVs</span>
-          <a class="film-skip" href="#pricing">See prices ↓</a>
-        </div>
-      </div>
-      <div class="film-beat" data-beat="1">
-        <h2>We come to you.</h2>
-        <p>Driveway, dock or office. The whole setup rolls up with us.</p>
-      </div>
-      <div class="film-beat" data-beat="2">
-        <h2>Look closer.</h2>
-        <p>Wash, polish and protection, done where you park.</p>
-      </div>
-      <span class="film-hint" aria-hidden="true">Scroll</span>
+      <p class="film-cap" aria-hidden="true"></p>
+      <button class="film-pause" type="button" aria-label="Pause the film" aria-pressed="false">
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+      </button>
     </div>
-  </div>
+    <div class="film-beat">
+      <span class="eyebrow">Mobile detailing · Emerald Coast</span>
+      <h1>Salt happens.</h1>
+      <p>Car, boat &amp; RV detailing across Fort Walton Beach, Destin, Navarre, Mary Esther &amp; Pensacola. We come to you.</p>
+      <div class="film-trust">
+        <a data-reviews href="#" target="_blank" rel="noopener"><b>★★★★★</b> 5.0 on Google</a>
+        <a class="film-skip" href="#proof">Real jobs ↓</a>
+        <a class="film-skip" href="#pricing">Prices ↓</a>
+      </div>
+    </div>
 
-  <!-- scene 2: the boat -->
-  <div class="film-scene film-scene--boat" data-scene="boat">
-    <div class="film-stage">
-      <div class="film-pic">
-        <picture class="film-layer"><source media="(max-aspect-ratio:6/5)" srcset="images/film/boat-clean-m.webp"><img src="images/film/boat-clean.webp" width="1920" height="1072" loading="lazy" decoding="async" alt="A white center-console boat on its trailer in a dark detailing studio."></picture>
-        <picture class="film-layer film-wipe" data-film="wipe"><source media="(max-aspect-ratio:6/5)" srcset="images/film/boat-dusty-m.webp"><img src="images/film/boat-dusty.webp" width="1920" height="1072" loading="lazy" decoding="async" alt=""></picture>
-        <picture class="film-layer film-fade" data-film="close"><source media="(max-aspect-ratio:6/5)" srcset="images/film/boat-close-clean-m.webp"><img src="images/film/boat-close-clean.webp" width="1920" height="1072" loading="lazy" decoding="async" alt=""></picture>
-        <picture class="film-layer film-fade film-wipe" data-film="wipe2"><source media="(max-aspect-ratio:6/5)" srcset="images/film/boat-close-dull-m.webp"><img src="images/film/boat-close-dull.webp" width="1920" height="1072" loading="lazy" decoding="async" alt=""></picture>
-        <i class="film-line" aria-hidden="true"></i>
+    <!-- the quote card: on the film's right side on desktop (like the reel's booking panel), straight under the words on phones -->
+    <div class="book-card" id="book">
+      <div class="book-head">
+        <h2>Get your price by text</h2>
+        <p>Pick a few things and we open a text to SB with it filled in. Prices come back usually in about an hour.</p>
       </div>
-      <div class="film-veil"></div>
-      <div class="film-beat" data-beat="0">
-        <span class="eyebrow">Boat detailing · Emerald Coast</span>
-        <h2>Built for the coast.</h2>
-        <p>Salt, sand, sun and spilled bait. Gulf boats take a beating.</p>
+      <div class="book-q" id="bookTypeQ"><span class="step-n">1</span> What are we detailing?</div>
+      <div class="chips" id="bookType" role="group" aria-labelledby="bookTypeQ">
+        <button type="button" class="chip" aria-pressed="false" data-v="Car">Car</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="Truck">Truck</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="SUV">SUV</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="Boat">Boat</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="RV / Camper">RV</button>
       </div>
-      <div class="film-beat" data-beat="1">
-        <h2>Dockside or driveway.</h2>
-        <p>At your slip, lift, trailer or storage lot.</p>
+      <div class="book-q" id="bookSvcQ"><span class="step-n">2</span> What does it need?</div>
+      <div class="chips" id="bookSvc" role="group" aria-labelledby="bookSvcQ">
+        <button type="button" class="chip" aria-pressed="false" data-v="Full detail (in &amp; out)" data-for="road">Full detail</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="Interior detail" data-for="road">Interior</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="Exterior detail" data-for="road">Exterior</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="Boat detail" data-for="boat">Boat detail</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="RV / camper detail" data-for="rv">RV detail</button>
+        <button type="button" class="chip" aria-pressed="false" data-v="Not sure, recommend something">Not sure</button>
       </div>
-      <div class="film-beat" data-beat="2">
-        <h2>Gel coat is the specialty.</h2>
-        <p>Oxidation removal and wax for hulls that live in the Gulf sun.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ QUICK QUOTE ============ -->
-<section class="book" id="book">
-  <div class="wrap book-in">
-    <div class="reveal">
-      <span class="eyebrow" style="color:#7DB1FF">Free · No obligation</span>
-      <h2>Done at your <span class="hl">driveway or dock.</span></h2>
-      <p class="lede">Three taps and it opens a text to us with the details filled in. Add a couple of photos and you'll get a straight price back, usually in about an hour.</p>
-    </div>
-    <div class="book-card reveal">
-      <div class="book-q"><span class="step-n">1</span> What are we detailing?</div>
-      <div class="chips" id="bookType">
-        <button type="button" class="chip" data-v="Car">Car</button>
-        <button type="button" class="chip" data-v="Truck">Truck</button>
-        <button type="button" class="chip" data-v="SUV">SUV</button>
-        <button type="button" class="chip" data-v="Boat">Boat</button>
-        <button type="button" class="chip" data-v="RV / Camper">RV / Camper</button>
-      </div>
-      <div class="book-q"><span class="step-n">2</span> <label for="bookCity">Where is it?</label></div>
-      <select id="bookCity">
-        <option value="">Pick your town…</option>
-        <option>Fort Walton Beach</option><option>Mary Esther</option><option>Destin</option><option>Navarre</option><option>Niceville</option><option>Miramar Beach</option><option>Santa Rosa Beach / 30A</option><option>Gulf Breeze</option><option>Shalimar</option><option>Okaloosa Island</option><option>Pensacola</option><option>Other nearby</option>
-      </select>
-      <div class="book-q"><span class="step-n">3</span> What does it need?</div>
-      <div class="chips" id="bookSvc">
-        <button type="button" class="chip" data-v="Full detail (in &amp; out)" data-for="road">Full detail (in &amp; out)</button>
-        <button type="button" class="chip" data-v="Interior detail" data-for="road">Interior</button>
-        <button type="button" class="chip" data-v="Exterior detail" data-for="road">Exterior</button>
-        <button type="button" class="chip" data-v="Boat detail" data-for="boat">Boat detail</button>
-        <button type="button" class="chip" data-v="RV / camper detail" data-for="rv">RV / camper detail</button>
-        <button type="button" class="chip" data-v="Not sure, recommend something">Not sure</button>
+      <div class="book-row">
+        <div>
+          <div class="book-q"><span class="step-n">3</span> <label for="bookCity">Town</label></div>
+          <select id="bookCity">
+            <option value="">Pick one…</option>
+            <option>Fort Walton Beach</option><option>Mary Esther</option><option>Destin</option><option>Navarre</option><option>Niceville</option><option>Miramar Beach</option><option>Santa Rosa Beach / 30A</option><option>Gulf Breeze</option><option>Shalimar</option><option>Okaloosa Island</option><option>Pensacola</option><option>Other nearby</option>
+          </select>
+        </div>
+        <div>
+          <div class="book-q"><span class="step-n">4</span> <label for="bookWhen">When</label></div>
+          <select id="bookWhen">
+            <option value="">Any time</option><option>As soon as possible</option><option>This week</option><option>Next week</option><option>Just pricing it out</option>
+          </select>
+        </div>
       </div>
       <a class="btn btn-amber book-send" id="bookSend" data-sms href="#">Text my request →</a>
-      <p class="book-note">Opens your texting app. Nothing is sent until you hit send.</p>
+      <p class="book-note" id="bookNote" aria-live="polite">Opens your texting app. Add a photo or two, then hit send.</p>
     </div>
-  </div>
-</section>
-
-<!-- ============ TRUST STRIP ============ -->
-<section class="strip" style="padding:0">
-  <div class="strip-in">
-    <div class="strip-cell"><div class="n">5.0</div><div class="l">Rated on Google</div></div>
-    <div class="strip-cell"><div class="n">100%</div><div class="l">Mobile — we come to you</div></div>
-    <div class="strip-cell"><div class="n">8+</div><div class="l">Cities served on the coast</div></div>
-    <div class="strip-cell"><div class="n">1hr</div><div class="l">Typical quote turnaround</div></div>
   </div>
 </section>
 
 <!-- ============ GALLERY ============ -->
-<section class="gal">
+<section class="gal" id="proof">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow" style="color:var(--emerald)">The proof</span>
@@ -720,6 +655,16 @@
       <div class="shot reveal"><img class="scene" src="images/real/rangerover-door.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="A Range Rover's front seats and dash, seen through the open door on an SB Detailing job."><span class="lbl">Range Rover</span></div>
       <div class="shot reveal"><img class="scene" src="images/real/rangerover-cargo.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="The cargo area of a Range Rover on an SB Detailing job."><span class="lbl">Range Rover</span></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<section class="strip" style="padding:0">
+  <div class="strip-in">
+    <div class="strip-cell"><div class="n">5.0</div><div class="l">Rated on Google</div></div>
+    <div class="strip-cell"><div class="n">100%</div><div class="l">Mobile — we come to you</div></div>
+    <div class="strip-cell"><div class="n">8+</div><div class="l">Cities served on the coast</div></div>
+    <div class="strip-cell"><div class="n">1hr</div><div class="l">Typical quote turnaround</div></div>
   </div>
 </section>
 
@@ -1794,10 +1739,11 @@ const CONFIG = {
 
 <!-- ============ SHOWROOM MOTION (GSAP) ============ -->
 <script>
-/* ===== FILM ENGINE: scroll wash. Plain JS, no library. =====
-   Each scene is a tall block with a pinned (sticky) stage. Scroll progress 0..1 through the
-   block drives: the wipe between two matching stills, the caption beats, and (car only) a
-   short push-in played as frames on a canvas. Reduced motion or no JS = the static stack. */
+/* ===== FILM ENGINE: the wash reel. Plain JS, no library. =====
+   One stage, one ~18 s loop driven by a clock (not by scrolling): the car is wiped clean, the camera
+   pushes in (frames on a canvas), the boat fades in and is wiped clean, then its hull. It starts once
+   the page has loaded, pauses off screen, in a hidden tab, or with the pause button.
+   Reduced motion, no mask support, or no JS: the clean car still with the words (static fallback). */
 (function(){
   var film=document.querySelector(".film");
   if(!film) return;
@@ -1805,7 +1751,8 @@ const CONFIG = {
   /* quick-quote panel: three picks -> a filled-in text */
   (function(){
     var send=document.getElementById("bookSend"), type=document.getElementById("bookType"),
-        svc=document.getElementById("bookSvc"), city=document.getElementById("bookCity");
+        svc=document.getElementById("bookSvc"), city=document.getElementById("bookCity"),
+        when=document.getElementById("bookWhen"), note=document.getElementById("bookNote");
     if(!send||!type||!svc||!city||typeof CONFIG==="undefined") return;
     var tel="+1"+CONFIG.phone.replace(/[^\d]/g,"").replace(/^1/,"");
     var pick={type:"",svc:""};
@@ -1821,6 +1768,7 @@ const CONFIG = {
       if(pick.type) parts.push("Vehicle: "+pick.type);
       if(pick.svc) parts.push("Service: "+pick.svc);
       if(city.value) parts.push("City: "+city.value);
+      if(when&&when.value) parts.push("When: "+when.value);
       send.setAttribute("href","sms:"+tel+"?&body="+encodeURIComponent(parts.join("\n")));
     }
     function wire(box,key){
@@ -1833,154 +1781,131 @@ const CONFIG = {
         render();
       });
     }
-    wire(type,"type"); wire(svc,"svc"); city.addEventListener("change",render); render();
+    wire(type,"type"); wire(svc,"svc"); city.addEventListener("change",render); if(when) when.addEventListener("change",render); render();
+    /* after the tap: say plainly what happens next (we can't see whether the text was sent, so no "booked") */
+    send.addEventListener("click",function(){ if(note){ note.textContent="Your texting app should be open with the details in. Hit send and SB texts back a price, usually in about an hour."; note.classList.add("done"); } });
   })();
 
   if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if(!(window.CSS&&CSS.supports&&(CSS.supports("mask-image","linear-gradient(#000,#000)")||CSS.supports("-webkit-mask-image","linear-gradient(#000,#000)")))) return;
   document.documentElement.classList.add("film-on");
 
-  var tall=matchMedia("(max-aspect-ratio: 6/5)");
+  function q(s){return film.querySelector(s);}
+  var pic=q(".film-pic"), boat=q(".film-group--boat"), carWipe=q('[data-film="carWipe"]'), carClose=q('[data-film="carClose"]'),
+      cvs=q(".film-canvas"), boatWipe=q('[data-film="boatWipe"]'), hullClean=q('[data-film="hullClean"]'),
+      hullWipe=q('[data-film="hullWipe"]'), line=q(".film-line"), cap=q(".film-cap"), btn=q(".film-pause");
   function clamp(v){return v<0?0:v>1?1:v;}
-  function seg(p,a,b){return clamp((p-a)/(b-a));}
-  function ease(t){return t*t*(3-2*t);}
+  function seg(t,a,b){return clamp((t-a)/(b-a));}
+  function ease(x){return x*x*(3-2*x);}
 
-  /* beat windows: [fade-in start, fade-in end, fade-out start, fade-out end] in scene progress */
-  var PLAN={
-    car:{wipe:[.10,.42],push:[.55,.85],close:[.85,.90],
-         beats:[[-1,-1,.035,.10],[.36,.43,.50,.55],[.86,.93,2,2]]},
-    boat:{wipe:[.10,.40],close:[.52,.60],wipe2:[.64,.88],
-          beats:[[-1,-1,.05,.11],[.34,.41,.47,.52],[.80,.88,2,2]]}
-  };
+  /* the loop, in seconds */
+  var LOOP=17.8, RESET=16.6; /* the car resets to dusty under the boat at RESET, then the boat fades away */
+  var CAPS=[[1.0,5.0,"Driveway, dock or office."],[5.4,8.4,"Look closer."],[9.4,12.6,"Built for the coast."],[13.0,16.8,"Gel coat, washed and waxed."]];
 
-  /* tall screens put the words under the picture, so a caption stays up through each wipe */
-  var PLAN_TALL={
-    car:{beats:[[-1,-1,.16,.22],[.22,.28,.50,.55],[.60,.66,2,2]]},
-    boat:{beats:[[-1,-1,.16,.22],[.22,.28,.52,.57],[.60,.66,2,2]]}
-  };
-  var scenes=[].map.call(film.querySelectorAll(".film-scene"),function(el){
-    var pic=el.querySelector(".film-pic");
-    return {el:el,key:el.getAttribute("data-scene"),plan:PLAN[el.getAttribute("data-scene")],stage:el.querySelector(".film-stage"),pic:pic,
-      wipe:pic.querySelector('[data-film="wipe"]'),wipe2:pic.querySelector('[data-film="wipe2"]'),
-      close:pic.querySelector('[data-film="close"]'),line:pic.querySelector(".film-line"),
-      canvas:pic.querySelector(".film-canvas"),beats:el.querySelectorAll(".film-beat"),
-      veil:el.querySelector("[data-veil]"),hint:el.querySelector(".film-hint"),last:-1};
-  });
-
-  /* ---- the push-in frames (car scene) ---- */
-  var car=scenes.filter(function(s){return s.canvas;})[0], F=null;
-  if(car){
-    F={n:tall.matches?31:41,dir:tall.matches?"images/film/m/":"images/film/d/",imgs:[],ready:[],drawn:-1,want:0,natW:0,natH:0,started:false};
-    var cvs=car.canvas, ctx=cvs.getContext("2d");
-    F.src=function(i){var n=String(i+1);return F.dir+"p-"+(n.length<2?"0"+n:n)+".webp";};
-    F.draw=function(fi){
-      F.want=fi;
-      if(!F.ready[fi]){ /* nearest decoded frame stands in, so the film catches up instead of freezing */
-        var j=fi; while(j>=0&&!F.ready[j])j--;
-        if(j<0){j=fi+1; while(j<F.n&&!F.ready[j])j++;}
-        if(j<0||j>=F.n) return false;
-        fi=j;
-      }
-      if(fi===F.drawn) return true;
-      F.drawn=fi;
-      var im=F.imgs[fi],cw=cvs.width,ch=cvs.height,iw=im.naturalWidth,ih=im.naturalHeight,
-          s=Math.max(cw/iw,ch/ih),dw=iw*s,dh=ih*s;
-      ctx.drawImage(im,(cw-dw)/2,(ch-dh)/2,dw,dh);
-      return true;
-    };
-    var lw=0,lh=0,lk=0;
-    F.fit=function(){
-      var w=car.pic.clientWidth,h=car.pic.clientHeight,k=Math.min(window.devicePixelRatio||1,2);
-      if(F.natW) k=Math.min(k,Math.max(F.natW/w,F.natH/h)); /* never allocate more canvas than the frames can fill */
-      if(w===lw&&h===lh&&k===lk) return;
-      lw=w;lh=h;lk=k;
-      cvs.width=Math.max(1,Math.round(w*k)); cvs.height=Math.max(1,Math.round(h*k));
-      F.drawn=-1; F.draw(F.want);
-    };
-    F.load=function(){
-      if(F.started) return; F.started=true;
-      var next=0;
-      function pump(){
-        if(next>=F.n) return;
-        var i=next++, im=new Image();
-        im.decoding="async";
-        im.onload=function(){
-          pump();
-          var done=false, fin=function(){
-            if(done) return; done=true; F.ready[i]=true;
-            if(!F.natW){F.natW=im.naturalWidth;F.natH=im.naturalHeight;F.fit();}
-            if(F.drawn!==F.want){F.draw(F.want);}
-          };
-          if(im.decode){im.decode().then(fin,fin);setTimeout(fin,2000);} else fin();
-        };
-        im.onerror=pump;
-        im.src=F.src(i); F.imgs[i]=im;
-      }
-      for(var c=0;c<4;c++) pump();
-    };
-    /* frames are fetched after the page has settled, or the moment the visitor starts down the film.
-       Data-saver visitors skip them: the clean still simply cross-fades to the close-up. */
-    if(navigator.connection&&navigator.connection.saveData){ F.load=function(){}; }
-    else if(document.readyState==="complete") setTimeout(F.load,600);
-    else addEventListener("load",function(){setTimeout(F.load,600);},{once:true});
-  }
-
-  function setWipe(el,t){ if(el) el.style.setProperty("--w",(-3+106*t).toFixed(2)); }
-
-  function update(){
-    ticking=false;
-    var vh=window.innerHeight, isTall=tall.matches;
-    for(var k=0;k<scenes.length;k++){
-      var s=scenes[k], r=s.el.getBoundingClientRect();
-      if(r.bottom<-vh||r.top>vh*2) continue;              /* far off screen: leave it be */
-      var top=parseFloat(getComputedStyle(s.stage).top)||0,
-          span=s.el.offsetHeight-s.stage.offsetHeight,
-          p=span>0?clamp((top-r.top)/span):0, P=s.plan;
-      if(Math.abs(p-s.last)<.0004) continue;
-      s.last=p;
-      if(p>.02&&F) F.load();
-
-      var w1=seg(p,P.wipe[0],P.wipe[1]), w2=P.wipe2?seg(p,P.wipe2[0],P.wipe2[1]):0;
-      setWipe(s.wipe,w1); setWipe(s.wipe2,w2);
-
-      /* the light line rides the edge of whichever wipe is moving */
-      var live=(w1>0&&w1<1)?w1:(w2>0&&w2<1)?w2:-1;
-      if(live<0){s.line.style.opacity=0;}
-      else{
-        s.line.style.opacity=Math.min(1,live/.06,(1-live)/.06);
-        s.line.style.transform="translate3d("+((-3+106*live)/100*s.pic.clientWidth).toFixed(1)+"px,0,0)";
-      }
-
-      if(s.close){
-        var c=seg(p,P.close[0],P.close[1]);
-        s.close.style.opacity=c;
-        if(s.wipe2) s.wipe2.style.opacity=c;
-      }
-      if(s.canvas&&F){
-        /* the frames fade in over the clean still just before the push starts, so the hand-off has no jump */
-        var f=seg(p,P.push[0],P.push[1]), near=p>=P.push[0]-.05, ok=near&&F.draw(Math.round(f*(F.n-1)));
-        s.canvas.style.opacity=ok?seg(p,P.push[0]-.04,P.push[0]-.005):0;
-      }
-
-      for(var b=0;b<s.beats.length;b++){
-        var W=(isTall?PLAN_TALL[s.key]:P).beats[b], el=s.beats[b];
-        var a=(W[0]<0?1:ease(seg(p,W[0],W[1])))*(1-ease(seg(p,W[2],W[3])));
-        var y=(W[0]<0?0:(1-seg(p,W[0],W[1]))*24)-seg(p,W[2],W[3])*20;
-        el.style.opacity=a.toFixed(3);
-        el.style.transform="translate3d(0,"+y.toFixed(1)+"px,0)";
-        el.classList.toggle("is-live",a>.6);
-        el.style.visibility=a<.02?"hidden":""; /* faded-out captions leave the tab order with their links */
-        if(b===0&&s.veil) s.veil.style.opacity=a.toFixed(3);
-        if(b===0&&s.hint) s.hint.style.opacity=(a*.85).toFixed(3);
-      }
+  /* ---- the push-in frames ---- */
+  var tall=matchMedia("(max-aspect-ratio: 6/5), (max-height: 500px)").matches, ctx=cvs.getContext("2d");
+  var F={n:tall?31:41,dir:tall?"images/film/m/":"images/film/d/",imgs:[],ready:[],drawn:-1,want:0,natW:0,natH:0,started:false};
+  F.src=function(i){var n=String(i+1);return F.dir+"p-"+(n.length<2?"0"+n:n)+".webp";};
+  F.draw=function(fi){
+    F.want=fi;
+    if(!F.ready[fi]){ /* nearest decoded frame stands in */
+      var j=fi; while(j>=0&&!F.ready[j])j--;
+      if(j<0) return false;
+      fi=j;
     }
+    if(fi===F.drawn) return true;
+    F.drawn=fi;
+    var im=F.imgs[fi],cw=cvs.width,ch=cvs.height,iw=im.naturalWidth,ih=im.naturalHeight,
+        s=Math.max(cw/iw,ch/ih),dw=iw*s,dh=ih*s;
+    ctx.drawImage(im,(cw-dw)/2,(ch-dh)/2,dw,dh);
+    return true;
+  };
+  var lw=0,lh=0,lk=0;
+  F.fit=function(){
+    var w=pic.clientWidth,h=pic.clientHeight,k=Math.min(window.devicePixelRatio||1,2);
+    if(F.natW) k=Math.min(k,Math.max(F.natW/w,F.natH/h));
+    if(w===lw&&h===lh&&k===lk) return;
+    lw=w;lh=h;lk=k;
+    cvs.width=Math.max(1,Math.round(w*k)); cvs.height=Math.max(1,Math.round(h*k));
+    F.drawn=-1; F.draw(F.want);
+  };
+  F.load=function(){
+    if(F.started) return; F.started=true;
+    var next=0;
+    function pump(){
+      if(next>=F.n) return;
+      var i=next++, im=new Image();
+      im.decoding="async";
+      im.onload=function(){
+        pump();
+        var done=false, fin=function(){
+          if(done) return; done=true; F.ready[i]=true;
+          if(!F.natW){F.natW=im.naturalWidth;F.natH=im.naturalHeight;F.fit();}
+        };
+        if(im.decode){im.decode().then(fin,fin);setTimeout(fin,2000);} else fin();
+      };
+      im.onerror=pump;
+      im.src=F.src(i); F.imgs[i]=im;
+    }
+    for(var c=0;c<4;c++) pump();
+  };
+  var saveData=!!(navigator.connection&&navigator.connection.saveData); /* data saver: no frames; the clean still cross-fades to the close-up */
+
+  function setWipe(el,x){ el.style.setProperty("--w",(-3+106*x).toFixed(2)); }
+  var capNow=-1;
+
+  function render(t){
+    var carOn=t<RESET;
+    var cw=carOn?ease(seg(t,.6,2.8)):0;               setWipe(carWipe,cw);
+    var pf=seg(t,3.5,7.0), canOk=carOn&&t>=3.1&&!saveData&&F.draw(Math.round(pf*(F.n-1)));
+    cvs.style.opacity=canOk?seg(t,3.2,3.5):0;
+    carClose.style.opacity=carOn?seg(t,7.0,7.3):0;
+    boat.style.opacity=t<17?seg(t,8.5,9.3):1-seg(t,17,LOOP);
+    var bw=ease(seg(t,9.8,12.0));                      setWipe(boatWipe,bw);
+    var hc=seg(t,12.8,13.4); hullClean.style.opacity=hc; hullWipe.style.opacity=hc;
+    var hw=ease(seg(t,13.6,15.6));                     setWipe(hullWipe,hw);
+
+    /* the light line rides whichever wipe is moving */
+    var live=(t<3&&cw>0&&cw<1)?cw:(t>9&&t<12.2&&bw>0&&bw<1)?bw:(t>13&&hw>0&&hw<1)?hw:-1;
+    if(live<0) line.style.opacity=0;
+    else{
+      line.style.opacity=Math.min(1,live/.06,(1-live)/.06);
+      line.style.transform="translate3d("+((-3+106*live)/100*pic.clientWidth).toFixed(1)+"px,0,0)";
+    }
+
+    /* one caption at a time, in the corner of the picture */
+    var ci=-1,co=0;
+    for(var i=0;i<CAPS.length;i++){ var c=CAPS[i]; if(t>=c[0]&&t<=c[1]){ci=i;co=Math.min(1,(t-c[0])/.35,(c[1]-t)/.35);break;} }
+    if(ci!==capNow&&ci>=0){cap.textContent=CAPS[ci][2];}
+    capNow=ci; cap.style.opacity=ci<0?0:co.toFixed(3);
   }
-  var ticking=false;
-  function ask(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
-  addEventListener("scroll",ask,{passive:true});
-  addEventListener("resize",function(){ scenes.forEach(function(s){s.last=-1;}); if(F) F.fit(); ask(); });
-  if(F) F.fit();
-  update();
+
+  /* ---- the clock ---- */
+  var t=0,last=0,raf=0,playing=true,onScreen=true,started=false;
+  function tick(now){
+    raf=0;
+    if(last){ t=(t+Math.min(.1,(now-last)/1000))%LOOP; }
+    last=now; render(t); run();
+  }
+  function run(){ if(started&&playing&&onScreen&&!document.hidden&&!raf) raf=requestAnimationFrame(tick); }
+  function halt(){ if(raf){cancelAnimationFrame(raf);raf=0;} last=0; }
+  btn.addEventListener("click",function(){
+    playing=!playing;
+    btn.setAttribute("aria-pressed",playing?"false":"true");
+    if(playing) run(); else halt();
+  });
+  if(window.IntersectionObserver){
+    new IntersectionObserver(function(es){ onScreen=es[0].isIntersecting; if(onScreen) run(); else halt(); }).observe(pic);
+  }
+  document.addEventListener("visibilitychange",function(){ if(document.hidden) halt(); else run(); });
+  addEventListener("resize",function(){ F.fit(); render(t); });
+
+  F.fit(); render(0);                                   /* first paint: the dusty car */
+  /* the clock starts as soon as the page is parsed (not on full load, which waits on the Ads tag on a slow
+     connection); the push-in frames are fetched once the page has loaded and are needed only from 3.1 s */
+  function frames(){ if(!saveData) F.load(); }
+  if(document.readyState==="complete") frames(); else addEventListener("load",frames,{once:true});
+  setTimeout(function(){ started=true; run(); },700);
 })();
 </script>
 
