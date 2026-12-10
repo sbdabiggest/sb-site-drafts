@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05080F">
+<title>SB Detailing — Mobile Car, Boat &amp; RV Detailing | Destin, Fort Walton Beach, Navarre</title>
+<meta name="description" content="Mobile car, boat &amp; RV detailing that comes to you — Destin, Fort Walton Beach, Navarre &amp; the Emerald Coast. Text a photo, get a price back fast — usually in about an hour. Rated 5.0 on Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="apple-touch-icon" href="images/logo.png">
+<link rel="preload" as="image" href="images/film/car-dusty.webp" media="(min-aspect-ratio:6/5)" fetchpriority="high">
+<link rel="preload" as="image" href="images/film/car-dusty-m.webp" media="not all and (min-aspect-ratio:6/5)" fetchpriority="high">
+<link rel="canonical" href="https://sbdetailing850.autos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SB Detailing — Mobile Car, Boat &amp; RV Detailing on the Emerald Coast">
+<meta property="og:description" content="Mobile car, boat &amp; RV detailing. We come to you in Fort Walton Beach, Destin, Navarre &amp; Pensacola. Text for a fast quote.">
+<meta property="og:url" content="https://sbdetailing850.autos/">
+<meta property="og:image" content="https://sbdetailing850.autos/images/real/og-seadoo-before-after.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sbdetailing850.autos/images/real/og-seadoo-before-after.jpg">
+<style>
+  :root{
+    /* palette pulled straight from the SB logo: electric blue + chrome on wet black */
+    --ink:#05080F;          /* deep blue-black, the logo backdrop */
+    --ink-soft:#0E141F;
+    --emerald:#1F6BFF;      /* electric cobalt — the one accent (was green) */
+    --emerald-deep:#0B3DAE; /* deep brand blue */
+    --sand:#F4F7FB;         /* clean cool white (was warm cream) */
+    --sand-deep:#DDE4EC;    /* cool hairline / light panel */
+    --chrome:#C7D0D9;       /* metallic silver, like the lettering */
+    --amber:#1F6BFF;        /* primary CTA = the brand blue, glossy */
+    --amber-deep:#1257E0;
+    --text:#0A0E16;
+    --text-dim:#566472;
+    --white:#ffffff;
+    --radius:14px;
+    --shadow:0 18px 50px -18px rgba(7,20,46,.5);
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Instrument Sans',system-ui,sans-serif;
+    color:var(--text);
+    background:var(--sand);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Bricolage Grotesque',sans-serif;line-height:1.02;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+    font-weight:700;font-size:1.02rem;padding:15px 26px;border-radius:999px;
+    border:0;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn-amber{background:linear-gradient(180deg,#3D86FF,var(--amber));color:#fff;box-shadow:0 10px 26px -8px rgba(31,107,255,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn-amber:hover{background:linear-gradient(180deg,#2c78ff,var(--amber-deep))}
+  .btn-emerald{background:linear-gradient(180deg,#ffffff,#CDD6DF);color:#0A0E16;box-shadow:0 8px 20px -10px rgba(7,20,46,.5),inset 0 1px 0 rgba(255,255,255,.9)}
+  .btn-emerald:hover{background:linear-gradient(180deg,#ffffff,#bcc7d2)}
+  .btn-ghost{background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff}
+  .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:#000}
+  .eyebrow{
+    font-family:'Instrument Sans';font-weight:700;font-size:.78rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--emerald);
+  }
+  :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+
+  /* ===== TOP BAR ===== */
+  header.bar{
+    position:sticky;top:0;z-index:60;
+    background:var(--ink);
+    border-bottom:1px solid rgba(185,196,201,.14);
+  }
+  .bar-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center}
+  /* full logo lockup — it already reads "SB DETAILING", so no duplicate wordmark */
+  .logo-img{height:52px;width:auto;display:block}
+  .bar .btn{padding:10px 20px;font-size:.95rem}
+  .bar-call{color:#fff;font-weight:700;display:none;align-items:center;gap:8px}
+  .bar-call svg{width:18px;height:18px}
+  @media(min-width:560px){.bar-call{display:flex}}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;padding:54px 0 70px}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(120% 90% at 85% -10%,rgba(31,107,255,.40),transparent 55%),
+      radial-gradient(90% 70% at 5% 110%,rgba(31,107,255,.18),transparent 60%);
+    pointer-events:none;
+  }
+  .hero-grid{position:relative;display:grid;gap:40px;grid-template-columns:1fr}
+  @media(min-width:920px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:54px}}
+  .hero h1{font-size:clamp(2.5rem,7vw,4.3rem);font-weight:800}
+  @media(min-width:920px){.hero h1{font-size:clamp(2.5rem,5.6vw,4.3rem)}} /* three lines in the narrower two-column hero */
+  .hero h1 .hl{color:var(--emerald)}
+  .hero p.sub{font-size:clamp(1.05rem,2.4vw,1.25rem);color:#D6DEE0;margin:20px 0 28px;max-width:30em}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:13px}
+  @media(min-width:920px){.hero-cta{display:grid;grid-template-columns:max-content max-content;justify-content:start}.hero-cta > :first-child{grid-column:1 / -1;justify-self:start}} /* the primary CTA alone, the two quick ones paired, never one orphan */
+  .hero-trust{display:flex;flex-wrap:wrap;gap:18px 24px;margin-top:30px;color:#AEB8BB;font-size:.92rem;font-weight:500}
+  .hero-trust span{display:flex;align-items:center;gap:8px}
+  .hero-trust svg{width:18px;height:18px;color:var(--emerald);flex:none}
+
+  /* ===== BEFORE/AFTER SLIDER (signature) ===== */
+  .ba{
+    position:relative;width:100%;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);background:#0e1416;user-select:none;touch-action:pan-y;
+    border:1px solid rgba(185,196,201,.18);
+  }
+  .ba-layer{position:absolute;inset:0}
+  .ba-after{z-index:1}
+  .ba-before{z-index:2;clip-path:inset(0 50% 0 0)}
+  .ba-tag{
+    position:absolute;top:12px;z-index:4;font-size:.7rem;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;padding:5px 11px;border-radius:999px;backdrop-filter:blur(4px);
+  }
+  .ba-tag.b{left:12px;background:rgba(10,13,14,.6);color:var(--chrome)}
+  .ba-tag.a{right:12px;background:rgba(31,107,255,.9);color:#fff}
+  .ba-handle{
+    position:absolute;top:0;bottom:0;left:50%;z-index:3;width:3px;background:#fff;
+    transform:translateX(-50%);box-shadow:0 0 14px rgba(0,0,0,.5);
+  }
+  .ba-knob{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;
+    box-shadow:0 6px 18px rgba(0,0,0,.4);color:var(--ink);
+  }
+  .ba-knob svg{width:24px;height:24px}
+  .ba-range{position:absolute;inset:0;z-index:5;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .ba-note{text-align:center;font-size:.82rem;color:#AEB8BB;margin-top:12px;text-wrap:balance}
+  .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+  /* ===== SECTION SHELL ===== */
+  section{padding:74px 0}
+  .sec-head{max-width:38em;margin:0 auto 46px;text-align:center}
+  .sec-head h2{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-top:10px}
+  .sec-head p{color:var(--text-dim);font-size:1.08rem;margin-top:14px}
+
+  /* trust strip */
+  .strip{background:var(--ink);color:#fff;padding:0}
+  .strip-in{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(185,196,201,.14)}
+  @media(min-width:760px){.strip-in{grid-template-columns:repeat(4,1fr)}}
+  .strip-cell{background:var(--ink);padding:26px 18px;text-align:center}
+  .strip-cell .n{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.7rem;color:var(--emerald)}
+  .strip-cell .l{font-size:.86rem;color:#AEB8BB;margin-top:4px;font-weight:500}
+
+  /* services */
+  .svc-grid{display:grid;gap:18px;grid-template-columns:1fr}
+  @media(min-width:640px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:980px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
+  .svc{
+    background:var(--white);border-radius:var(--radius);padding:26px 24px;
+    border:1px solid var(--sand-deep);box-shadow:0 1px 0 rgba(0,0,0,.02);
+    display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .svc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .svc-ic{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;background:var(--sand);color:var(--emerald-deep);margin-bottom:16px}
+  .svc-ic svg{width:25px;height:25px}
+  .svc h3{font-size:1.28rem;font-weight:700}
+  .svc .price{font-family:'Bricolage Grotesque';font-weight:700;color:var(--emerald-deep);margin:6px 0 12px;font-size:1.02rem}
+  .svc p{color:var(--text-dim);font-size:.96rem;flex:1}
+  .svc .feat{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+  .svc .feat span{display:flex;gap:9px;align-items:flex-start;font-size:.9rem}
+  .svc .feat svg{width:17px;height:17px;color:var(--emerald);flex:none;margin-top:2px}
+  .svc-pop{border:2px solid var(--emerald);position:relative}
+  .svc-pop::after{content:"Recommended";position:absolute;top:-12px;left:24px;background:var(--emerald);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+  .svc-best{border:2px solid var(--amber);position:relative}
+  .svc-best::after{content:"Recommended";position:absolute;top:-12px;left:24px;background:var(--amber);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+
+  /* gallery */
+  .gal{background:var(--ink);color:#fff}
+  .gal .sec-head h2{color:#fff;text-wrap:balance}
+  .gal .sec-head p{color:#AEB8BB;text-wrap:balance}
+  .gal-grid{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:860px){.gal-grid{grid-template-columns:repeat(4,1fr)}}
+  .shot{aspect-ratio:1;border-radius:12px;overflow:hidden;position:relative;background:#0e1416;border:1px solid rgba(185,196,201,.16)}
+  .shot .lbl{position:absolute;left:10px;bottom:10px;z-index:2;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(10,13,14,.55);padding:4px 9px;border-radius:999px;backdrop-filter:blur(3px)}
+  @media(max-width:400px){.shot .lbl{left:7px;bottom:7px;font-size:.6rem;letter-spacing:.05em;padding:3px 7px}} /* one line, clear of the tile edge, down to 320 px */
+
+  /* steps */
+  .steps{display:grid;gap:22px;grid-template-columns:1fr;counter-reset:s}
+  @media(min-width:780px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{position:relative;padding:30px 24px;background:var(--white);border-radius:var(--radius);border:1px solid var(--sand-deep)}
+  .step .num{font-family:'Bricolage Grotesque';font-weight:800;font-size:2.6rem;color:var(--sand-deep);line-height:1}
+  .step h3{font-size:1.25rem;font-weight:700;margin:8px 0 8px}
+  .step p{color:var(--text-dim);font-size:.96rem}
+
+  /* reviews */
+  .rev-grid{display:grid;gap:18px;grid-template-columns:1fr}
+  @media(min-width:720px){.rev-grid{grid-template-columns:repeat(3,1fr)}}
+  .rev{background:var(--white);border-radius:var(--radius);padding:26px 24px;border:1px solid var(--sand-deep);display:flex;flex-direction:column}
+  .stars{color:var(--amber);letter-spacing:2px;font-size:1.05rem}
+  .rev p{margin:12px 0 16px;font-size:1rem;flex:1}
+  .rev .who{display:flex;align-items:center;gap:11px}
+  .rev .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--emerald),var(--emerald-deep));color:#fff;display:grid;place-items:center;font-weight:700}
+  .rev .who b{font-size:.95rem}
+  .rev .who small{color:var(--text-dim);font-size:.84rem}
+  .rev-cta{text-align:center;margin-top:34px}
+
+  /* areas */
+  .areas{background:var(--sand-deep)}
+  .area-tags{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;max-width:46em;margin:0 auto}
+  .area-tags span{background:var(--white);border:1px solid #d9cfb6;padding:10px 18px;border-radius:999px;font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:8px}
+  .area-tags svg{width:15px;height:15px;color:var(--emerald-deep)}
+
+  /* quote form */
+  .quote{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+  .quote::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 100% 0,rgba(31,107,255,.28),transparent 60%);pointer-events:none}
+  .quote-grid{position:relative;display:grid;gap:40px;grid-template-columns:1fr}
+  @media(min-width:900px){.quote-grid{grid-template-columns:.9fr 1.1fr;align-items:center}}
+  .quote h2{font-size:clamp(2rem,5vw,3rem);font-weight:800}
+  .quote .lede{color:#D6DEE0;margin:16px 0 24px;font-size:1.08rem}
+  .quote-call{display:flex;align-items:center;gap:14px;margin-top:8px}
+  .quote-call .big{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.7rem;color:#fff}
+  .form{background:var(--white);border-radius:18px;padding:28px 26px;box-shadow:var(--shadow)}
+  .form .row{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:560px){.form .row.two{grid-template-columns:1fr 1fr}}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:.84rem;font-weight:600;color:var(--text);margin-bottom:6px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 14px;border:1.5px solid var(--sand-deep);border-radius:10px;
+    font-family:inherit;font-size:1rem;color:var(--ink);background:#fff;transition:border-color .15s ease;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--emerald)}
+  .field textarea{resize:vertical;min-height:84px}
+  .form .btn{width:100%;font-size:1.1rem;padding:17px}
+  .form .fine{text-align:center;font-size:.82rem;color:var(--text-dim);margin-top:12px}
+
+  /* footer */
+  footer{background:#06090A;color:#9AA4A7;padding:54px 0 120px}
+  .foot-grid{display:grid;gap:30px;grid-template-columns:1fr}
+  @media(min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
+  footer h4{color:#fff;font-family:'Bricolage Grotesque';font-weight:700;font-size:1.05rem;margin-bottom:14px}
+  footer a{display:block;padding:4px 0;color:#9AA4A7}
+  footer a:hover{color:var(--emerald)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:36px;padding-top:22px;font-size:.85rem;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+  /* sticky mobile action bar */
+  .mobile-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:1fr 1fr;gap:1px;
+    background:rgba(185,196,201,.2);box-shadow:0 -8px 24px rgba(0,0,0,.18);
+  }
+  .mobile-bar a{display:flex;align-items:center;justify-content:center;gap:9px;padding:16px;font-weight:700;font-size:1.02rem}
+  .mobile-bar .mb-call{background:var(--ink-soft);color:#fff}
+  .mobile-bar .mb-text{background:var(--amber);color:#fff}
+  .mobile-bar svg{width:20px;height:20px}
+  @media(min-width:760px){.mobile-bar{display:none}footer{padding-bottom:54px}}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .svc:hover{transform:none}
+  }
+
+  /* ===== PRICING TABLE ===== */
+  .ptable-wrap{overflow-x:auto;overflow-y:hidden;border-radius:var(--radius);border:1px solid var(--sand-deep);box-shadow:0 1px 0 rgba(0,0,0,.02);-webkit-overflow-scrolling:touch}
+  .ptable{width:100%;border-collapse:collapse;min-width:720px;background:var(--white)}
+  .ptable th,.ptable td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--sand-deep)}
+  .ptable thead th{background:var(--ink);color:#fff;font-family:'Bricolage Grotesque';font-weight:700;font-size:.95rem}
+  .ptable thead th:first-child{border-top-left-radius:var(--radius)}
+  .ptable thead th:last-child{border-top-right-radius:var(--radius)}
+  .ptable tbody tr:last-child td{border-bottom:0}
+  .ptable .svc-name{display:flex;flex-direction:column;font-weight:700}
+  .ptable .svc-name small{font-weight:400;color:var(--text-dim);font-size:.82rem;margin-top:2px}
+  .ptable td.price{font-family:'Bricolage Grotesque';font-weight:700;color:var(--emerald-deep);white-space:nowrap}
+  .ptable tbody tr:hover{background:var(--sand)}
+  .ptable-note{font-size:.9rem;color:var(--text-dim);text-align:center;margin-top:18px}
+  .incl-h{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.25rem;text-align:center;margin:44px 0 14px}
+  .incl-wrap{max-width:860px;margin:0 auto}
+  .ptable.incl{min-width:0}
+  .ptable.incl th,.ptable.incl td{padding:12px 14px}
+  .ptable.incl th:not(:first-child),.ptable.incl td:not(:first-child){text-align:center}
+  .ptable.incl td.ck{color:var(--emerald-deep);font-weight:800;font-size:1.05rem}
+  .ptable.incl td.no{color:var(--text-dim)}
+  @media(max-width:560px){.ptable.incl th,.ptable.incl td{padding:10px 7px;font-size:.86rem}.ptable.incl th:not(:first-child),.ptable.incl td:not(:first-child){width:58px}}
+
+  /* ===== PERKS: gift cards + membership ===== */
+  .perks{background:var(--ink);color:#fff}
+  .perks .sec-head h2{color:#fff}
+  .perks .sec-head p{color:#AEB8BB}
+  .perk-grid{display:grid;gap:20px;grid-template-columns:1fr}
+  @media(min-width:760px){.perk-grid{grid-template-columns:1fr 1fr}}
+  .perk{position:relative;border-radius:18px;padding:32px 28px;overflow:hidden;border:1px solid rgba(185,196,201,.2);display:flex;flex-direction:column}
+  .perk.gift{background:linear-gradient(150deg,#0E141F,#0B3DAE)}
+  .perk.member{background:linear-gradient(150deg,#0E141F,#143063)}
+  .perk .ribbon{font-family:'Instrument Sans';font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--emerald);margin-bottom:8px}
+  .perk h3{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.7rem;color:#fff}
+  .perk .price{font-family:'Bricolage Grotesque';font-weight:700;color:var(--emerald);font-size:1.15rem;margin:6px 0 16px}
+  .perk-feat{list-style:none;display:flex;flex-direction:column;gap:11px;margin:0 0 24px;flex:1}
+  .perk-feat li{display:flex;gap:10px;align-items:flex-start;color:#D6DEE0;font-size:.96rem}
+  .perk-feat svg{width:18px;height:18px;color:var(--emerald);flex:none;margin-top:2px}
+  .perk .btn{width:100%}
+
+  /* ===== FAQ ===== */
+  .faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .faq-item{background:var(--white);border:1px solid var(--sand-deep);border-radius:var(--radius);overflow:hidden}
+  .faq-q{width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:20px 22px;font-family:'Instrument Sans';font-weight:700;font-size:1.05rem;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .faq-q .ic{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sand);display:grid;place-items:center;transition:transform .25s ease,background .25s ease}
+  .faq-q .ic svg{width:15px;height:15px;color:var(--emerald-deep);transition:color .25s ease}
+  .faq-item.open .faq-q .ic{transform:rotate(45deg);background:var(--emerald)}
+  .faq-item.open .faq-q .ic svg{color:#fff}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .faq-a p{padding:0 22px 20px;color:var(--text-dim);font-size:1rem}
+
+  /* ===== LIGHTBOX ===== */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(6,9,10,.93);display:none;align-items:center;justify-content:center;padding:20px}
+  .lb.open{display:flex}
+  .lb-inner{max-width:min(92vw,1000px);width:100%}
+  .lb-stage{width:100%}
+  .lb-stage img,.lb-stage svg{width:100%;height:auto;max-height:84vh;border-radius:14px;object-fit:contain;background:#0e1416;display:block;margin:0 auto}
+  .lb-stage img{width:auto;max-width:100%}
+  .lb-cap{color:#cfd6d8;text-align:center;margin-top:14px;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .lb-close,.lb-nav{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;cursor:pointer;border-radius:50%;display:grid;place-items:center;transition:background .15s ease}
+  .lb-close:hover,.lb-nav:hover{background:rgba(255,255,255,.24)}
+  .lb-close{top:18px;right:18px;width:46px;height:46px}
+  .lb-close svg{width:24px;height:24px}
+  .lb-nav{top:50%;transform:translateY(-50%);width:52px;height:52px}
+  .lb-nav svg{width:28px;height:28px}
+  .lb-prev{left:14px}.lb-next{right:14px}
+  .gal .shot{cursor:pointer}
+  @media(max-width:560px){.lb-nav{width:44px;height:44px}.lb-close{width:42px;height:42px}}
+
+  /* ===== INSTANT ESTIMATOR ===== */
+  .est-card{background:var(--white);border:1px solid var(--sand-deep);border-radius:18px;box-shadow:var(--shadow);padding:28px 24px;max-width:760px;margin:0 auto}
+  .est-step{margin-bottom:24px}
+  .est-step.hidden{display:none}
+  .est-q{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.12rem;margin-bottom:13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .est-q .step-n{width:26px;height:26px;border-radius:50%;background:var(--emerald);color:#fff;font-size:.85rem;font-weight:700;display:grid;place-items:center;flex:none;font-family:'Instrument Sans'}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{border:1.5px solid var(--sand-deep);background:var(--sand);color:var(--ink);font-weight:600;font-size:.95rem;padding:11px 16px;border-radius:11px;cursor:pointer;transition:all .15s;font-family:inherit}
+  .chip:hover{border-color:var(--emerald)}
+  .chip.active{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 4px 14px rgba(31,107,255,.35)}
+  .est-len{display:flex;align-items:center;gap:16px;margin-top:4px}
+  .est-len input[type=range]{flex:1;accent-color:var(--emerald)}
+  .est-len .val{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.25rem;color:var(--emerald-deep);min-width:70px;text-align:right}
+  .est-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+  .photo-slot{border:1.5px dashed var(--sand-deep);border-radius:12px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:default;color:var(--text-dim);font-size:.78rem;text-align:center;padding:8px;position:relative;overflow:hidden;background:var(--sand);font-weight:600}
+  .photo-slot{border:0;background:none;aspect-ratio:auto;flex-direction:row;justify-content:flex-start;gap:8px;padding:4px 0;text-align:left} /* a checklist of shots to text, not upload tiles */
+  .photo-slot svg{width:22px;height:22px}
+  .photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .photo-slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .photo-slot .ok{position:absolute;top:6px;right:6px;background:var(--emerald);color:#fff;border-radius:50%;width:22px;height:22px;display:none;place-items:center;z-index:2}
+  .photo-slot.filled .ok{display:grid}
+  .photo-slot.filled span,.photo-slot.filled .ph-ic{display:none}
+  .est-result{margin-top:8px;background:linear-gradient(150deg,var(--ink),var(--emerald-deep));color:#fff;border-radius:16px;padding:26px 22px;text-align:center}
+  .est-result .small{color:#bfe;font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;font-weight:700}
+  .est-range{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(2.2rem,7vw,3rem);margin:6px 0;color:#fff;line-height:1}
+  .est-range.muted{font-size:clamp(1.3rem,4vw,1.6rem)}
+  .est-bd{color:#D6DEE0;font-size:.95rem;margin-bottom:18px}
+  .est-result .btn{width:100%;max-width:360px}
+  #estSend{white-space:normal;line-height:1.25;height:auto}
+  .est-fine{color:#aeb8bb;font-size:.8rem;margin-top:13px;max-width:34em;margin-left:auto;margin-right:auto}
+  .est-when{margin:18px auto 18px;max-width:34em}
+  .est-when-q{font-weight:700;font-size:.95rem;margin-bottom:10px}
+  .est-when-q span{font-weight:400;color:#aab8e8;font-size:.85rem}
+  .est-when .chips{justify-content:center}
+  .est-when .chip{padding:9px 14px;font-size:.9rem}
+  /* ---- upsell ladder (priced add-ons, OTO, anchoring) ---- */
+  .chip .p{color:var(--emerald-deep);font-weight:800;white-space:nowrap}
+  .chip.active .p{color:#dbe7ff}
+  .chip .sub{display:block;font-weight:500;font-size:.76rem;color:var(--text-dim);margin-top:2px}
+  .chip.active .sub{color:#e8effb}
+  .pop{display:inline-block;margin-left:8px;background:var(--emerald);color:#fff;font-size:.63rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;vertical-align:middle}
+  .chip.active .pop{background:#fff;color:var(--emerald-deep)}
+  .est-total{font-size:.98rem;color:#cfe0ff;margin:-2px 0 16px;font-weight:600}
+  .est-total b{color:#fff;font-family:'Bricolage Grotesque';font-weight:800}
+  .est-oto{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:13px;padding:14px 16px;margin:0 0 16px;text-align:left;display:flex;gap:13px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .est-oto .t{font-weight:700;color:#fff}
+  .est-oto .d{font-size:.83rem;color:#cdd7da;margin-top:2px}
+  .est-oto button{flex:none;border:1.5px solid #fff;background:transparent;color:#fff;font-weight:700;font-family:inherit;font-size:.9rem;padding:9px 16px;border-radius:10px;cursor:pointer;transition:all .15s}
+  .est-oto button:hover{background:#fff;color:var(--emerald-deep)}
+  .est-oto.added{border-color:var(--emerald);background:rgba(31,107,255,.20)}
+
+  /* ===== FILM: the scroll wash (studio stills, wiped by the scroll) ===== */
+  /* Without JS, or with reduced motion, the film is a plain stack: picture, then words.
+     The pinned version switches on only when the engine adds .film-on to <html>. */
+  .film{background:var(--ink);color:#fff;position:relative;padding:0}
+  .film-stage{position:relative;background:var(--ink)}
+  .film-pic{position:relative;aspect-ratio:16/9;max-height:54vh;overflow:hidden;background:#07090d}
+  .film-layer{position:absolute;inset:0;display:block}
+  .film-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  canvas.film-layer{width:100%;height:100%}
+  .film-wipe,canvas.film-canvas,.film-fade,.film-line,.film-veil,.film-hint{display:none}
+  .film-beat{padding:34px 22px 44px;max-width:var(--maxw);margin:0 auto}
+  .film-beat h1,.film-beat h2{font-weight:800;color:#fff;text-wrap:balance}
+  .film-beat h1{font-size:clamp(2.6rem,8.4vw,5rem)}
+  .film-beat h1 .hl{color:var(--emerald)}
+  .film-beat h2{font-size:clamp(2.1rem,6.4vw,4rem)}
+  .film-beat .eyebrow{color:#7DB1FF;display:block;margin-bottom:14px}
+  .film-beat p{color:#D6DEE0;font-size:clamp(1.02rem,2.2vw,1.2rem);margin-top:14px;max-width:30em;text-wrap:pretty}
+  .film-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .film-trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;color:#AEB8BB;font-size:.9rem;font-weight:500}
+  .film-trust a{color:#fff;display:flex;align-items:center;gap:8px}
+  .film-trust b{color:var(--emerald);letter-spacing:2px}
+  .film-trust .film-skip{color:#AEB8BB;text-decoration:underline;text-underline-offset:3px}
+
+  /* ---- pinned film ---- */
+  .film-on .film-scene{position:relative;height:400vh}
+  .film-on .film-scene--boat{height:470vh}
+  .film-on .film-stage{position:sticky;top:71px;height:calc(100vh - 71px);height:calc(100svh - 71px);overflow:hidden}
+  .film-on .film-pic{position:absolute;inset:0;aspect-ratio:auto;max-height:none}
+  .film-on .film-wipe,.film-on canvas.film-canvas,.film-on .film-fade,.film-on .film-line,.film-on .film-veil,.film-on .film-hint{display:block}
+  .film-on .film-canvas,.film-on .film-fade{opacity:0}
+  /* the wipe: a soft-edged mask whose edge sits at --w percent of the picture */
+  .film-wipe{--w:-3;
+    -webkit-mask-image:linear-gradient(90deg,transparent calc(var(--w)*1% - 1.1%),#000 calc(var(--w)*1% + 1.1%));
+            mask-image:linear-gradient(90deg,transparent calc(var(--w)*1% - 1.1%),#000 calc(var(--w)*1% + 1.1%))}
+  .film-line{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;opacity:0;pointer-events:none;will-change:transform,opacity;
+    background:linear-gradient(180deg,transparent,#fff 12%,#fff 88%,transparent);
+    box-shadow:0 0 14px 3px rgba(125,177,255,.85),0 0 46px 10px rgba(31,107,255,.55),0 0 120px 30px rgba(31,107,255,.22)}
+  .film-veil{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(5,8,15,.34) 0%,transparent 20%,transparent 52%,rgba(5,8,15,.86) 100%)}
+  .film-veil--lead{background:linear-gradient(90deg,rgba(5,8,15,.9) 0%,rgba(5,8,15,.66) 34%,transparent 66%)}
+  .film-on .film-beat{position:absolute;left:0;right:0;bottom:0;margin:0;max-width:none;padding:0 6vw 8.5vh;text-align:center;opacity:0;pointer-events:none;will-change:transform,opacity}
+  .film-on .film-beat p{margin-left:auto;margin-right:auto}
+  .film-on .film-beat h1,.film-on .film-beat h2{text-shadow:0 2px 30px rgba(0,0,0,.55)}
+  .film-on .film-beat--lead{top:0;display:flex;flex-direction:column;justify-content:center;text-align:left;padding:0 6vw;max-width:46em}
+  .film-on .film-beat--lead p{margin-left:0}
+  .film-on .film-beat.is-live{pointer-events:auto}
+  .film-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--chrome);pointer-events:none}
+  .film-hint::after{content:"";display:block;width:1px;height:22px;margin:8px auto 0;background:linear-gradient(180deg,var(--chrome),transparent);animation:filmHint 1.8s ease-in-out infinite}
+  @keyframes filmHint{0%,100%{transform:scaleY(.35);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+  @keyframes filmIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes filmUp{from{transform:translateY(22px)}to{transform:none}}
+  .film-on .film-beat--lead > *{animation:filmIn .8s cubic-bezier(.22,1,.36,1) both}
+  .film-on .film-beat--lead > :nth-child(-n+2){animation-name:filmUp}
+  .film-on .film-beat--lead > :nth-child(2){animation-delay:.08s}
+  .film-on .film-beat--lead > :nth-child(3){animation-delay:.18s}
+  .film-on .film-beat--lead > :nth-child(4){animation-delay:.28s}
+  .film-on .film-beat--lead > :nth-child(5){animation-delay:.38s}
+
+  /* ---- tall screens (phones, portrait tablets): the picture is a band, the words sit under it ---- */
+  @media(max-aspect-ratio:6/5){
+    .film-pic{aspect-ratio:4/3}
+    .film-on .film-stage{--ph:75vw;--pt:clamp(0px,calc((100svh - 71px - 75vw - 390px)/2),90px)} /* spare height is shared above and below, so the band never sits over a big empty floor */
+    .film-on .film-pic{inset:var(--pt) 0 auto 0;height:var(--ph);aspect-ratio:auto}
+    .film-on .film-hint{display:none} /* no room under the words; the bar at the top shows progress */
+    .film-on .film-pic::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,15,.5) 0%,transparent 16%,transparent 74%,var(--ink) 100%)}
+    .film-on .film-veil{display:none}
+    .film-on .film-beat,.film-on .film-beat--lead{top:calc(var(--pt) + var(--ph));bottom:auto;display:block;text-align:left;padding:18px 22px 0;max-width:none}
+    .film-on .film-beat p{margin-left:0}
+    .film-beat h1{font-size:clamp(2.5rem,11.5vw,4.2rem)}
+    .film-beat h2{font-size:clamp(2.2rem,10vw,3.8rem)}
+    .film-cta .btn{flex:1 1 100%}
+    .film-on .film-more{display:none} /* phones already carry Call + Get a quote in the bottom bar */
+    .film-on .film-beat--lead{padding-bottom:70px}
+    .film-on .film-scene{height:340vh}
+    .film-on .film-scene--boat{height:400vh}
+  }
+  @media(max-aspect-ratio:6/5) and (max-height:700px){
+    .film-on .film-stage{--ph:64vw;--pt:0px} /* short phones: a slightly shallower band so the first button clears the bottom bar */
+    .film-on .film-beat,.film-on .film-beat--lead{padding-top:12px}
+    .film-on .film-beat p{margin-top:10px}
+    .film-on .film-trust{display:none}
+    .film-on .film-cta{margin-top:16px}
+    .film-beat h1{font-size:clamp(2.2rem,10vw,3.4rem)}
+    .film-beat h2{font-size:clamp(2rem,9vw,3.2rem)}
+  }
+  @media(min-aspect-ratio:6/5) and (max-height:560px){
+    .film-beat h1{font-size:clamp(1.9rem,5vw,2.6rem)}
+    .film-beat h2{font-size:clamp(1.7rem,4.6vw,2.4rem)}
+    .film-beat--lead p,.film-trust{display:none}
+    .film-cta{margin-top:14px}
+  }
+
+  /* ===== QUICK QUOTE (the film's last stop) ===== */
+  .book{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:76px 0 84px}
+  .book::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 0,rgba(31,107,255,.26),transparent 62%);pointer-events:none}
+  .book-in{position:relative;display:grid;gap:34px;grid-template-columns:1fr}
+  @media(min-width:920px){.book-in{grid-template-columns:.9fr 1.1fr;align-items:center;gap:56px}}
+  .book h2{font-size:clamp(2.2rem,5.4vw,3.5rem);font-weight:800;margin-top:12px;text-wrap:balance}
+  .book h2 .hl{color:var(--emerald)}
+  .book .lede{color:#D6DEE0;margin-top:16px;font-size:1.08rem;max-width:28em}
+  .book-card{background:rgba(255,255,255,.055);border:1px solid rgba(185,196,201,.2);border-radius:18px;padding:26px 22px;backdrop-filter:blur(6px)}
+  .book-q{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.06rem;margin:22px 0 12px;display:flex;align-items:center;gap:10px}
+  .book-q:first-child{margin-top:0}
+  .book-q .step-n{width:26px;height:26px;border-radius:50%;background:var(--emerald);color:#fff;font-size:.85rem;font-weight:700;display:grid;place-items:center;flex:none;font-family:'Instrument Sans'}
+  .book .chip{background:rgba(255,255,255,.06);border-color:rgba(185,196,201,.28);color:#fff}
+  .book .chip:hover{border-color:var(--emerald)}
+  .book .chip.active{background:var(--emerald);border-color:var(--emerald)}
+  .book select{width:100%;font:inherit;font-weight:600;color:#fff;background:rgba(255,255,255,.06);border:1.5px solid rgba(185,196,201,.28);border-radius:11px;padding:12px 14px}
+  .book select option{color:#0A0E16}
+  .book-send{margin-top:26px;width:100%}
+  .book-note{font-size:.85rem;color:#AEB8BB;margin-top:12px;text-align:center}
+
+  /* the real Sea-Doo slider now opens the real-jobs gallery */
+  .gal-ba{max-width:720px;margin:0 auto 34px}
+
+  /* draft marker: removed at the swap */
+  .draft-flag{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:90;background:#FFD23F;color:#111;font:700 .72rem/1 'Instrument Sans',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding:8px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.45);pointer-events:none}
+  @media(max-width:919px){.draft-flag{bottom:auto;top:78px;font-size:.6rem;padding:6px 10px;opacity:.9}}
+
+  @media(prefers-reduced-motion:reduce){
+    .film-hint::after{animation:none}
+  }
+
+  /* ===== SHOWROOM MOTION LAYER ===== */
+  /* scroll progress bar */
+  .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;pointer-events:none}
+  .progress b{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--emerald-deep),var(--emerald) 55%,#7DB1FF);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px rgba(31,107,255,.55)}
+  /* header lift once scrolling */
+  header.bar{transition:box-shadow .3s ease}
+  header.bar.scrolled{box-shadow:0 12px 32px -14px rgba(0,0,0,.6)}
+  /* section-title underline sweep (rides the existing .in reveal state) */
+  .sec-head h2{position:relative}
+  .sec-head h2::after{content:"";position:absolute;left:18%;right:18%;bottom:-12px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--emerald),transparent);transform:scaleX(0);transition:transform .9s cubic-bezier(.22,1,.36,1) .3s}
+  .sec-head.in h2::after{transform:scaleX(1)}
+  /* staggered card reveals (cycles per grid row) */
+  .svc-grid .reveal:nth-child(3n+2),.steps .reveal:nth-child(3n+2),.rev-grid .reveal:nth-child(3n+2){transition-delay:.1s}
+  .svc-grid .reveal:nth-child(3n+3),.steps .reveal:nth-child(3n+3),.rev-grid .reveal:nth-child(3n+3){transition-delay:.2s}
+  .perk-grid .reveal:nth-child(2){transition-delay:.12s}
+  /* glossy shine sweep across buttons on hover */
+  .btn{position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;top:0;bottom:0;left:-80%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .55s ease;pointer-events:none}
+  .btn:hover::after{left:130%}
+  /* chip press feedback */
+  .chip:active{transform:scale(.95)}
+  /* before/after knob pulses until first touch */
+  @keyframes knobPulse{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.4)}50%{box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 12px rgba(31,107,255,.28)}}
+  .ba:not(.touched) .ba-knob{animation:knobPulse 2.4s ease-in-out infinite}
+  /* one-time light sweep across the perk cards, like a lamp passing over gloss */
+  .perk::after{content:"";position:absolute;top:-40%;bottom:-40%;left:-70%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.13),transparent);transform:skewX(-18deg);pointer-events:none;opacity:0}
+  .perk.in::after{animation:perkSheen 1.35s ease .5s 1 forwards}
+  @keyframes perkSheen{from{left:-70%;opacity:1}to{left:150%;opacity:1}}
+  @media(prefers-reduced-motion:reduce){
+    .btn::after{display:none}
+    .perk.in::after{animation:none}
+    .ba .ba-knob{animation:none}
+    .sec-head h2::after{transition:none;transform:scaleX(1)}
+    .chip:active{transform:none}
+    .progress{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="logo" href="#top" aria-label="SB Detailing — back to top">
+      <img src="images/logo.png" alt="SB Detailing" class="logo-img">
+    </a>
+    <div style="display:flex;align-items:center;gap:18px">
+      <a class="bar-call" data-call href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.7 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.74a2 2 0 0 1 2.11-.45c.74.34 1.53.57 2.34.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span data-callnum>Call now</span>
+      </a>
+      <a class="btn btn-amber" data-sms href="#">Get a quote</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ FILM: the scroll wash ============ -->
+<!-- Studio pictures made for the site (illustration, not SB Detailing jobs). No label, never captioned as a job; real job photos live in the gallery below. -->
+<section class="film" id="top">
+
+  <!-- scene 1: the car -->
+  <div class="film-scene film-scene--car" data-scene="car">
+    <div class="film-stage">
+      <div class="film-pic">
+        <picture class="film-layer"><source media="(max-aspect-ratio:6/5)" srcset="images/film/car-clean-m.webp"><img src="images/film/car-clean.webp" width="1920" height="1072" decoding="async" alt="A black SUV under the strip lights of a dark detailing studio."></picture>
+        <canvas class="film-layer film-canvas" aria-hidden="true"></canvas>
+        <picture class="film-layer film-fade" data-film="close"><source media="(max-aspect-ratio:6/5)" srcset="images/film/car-close-m.webp"><img src="images/film/car-close.webp" width="1920" height="1072" loading="lazy" decoding="async" alt=""></picture>
+        <picture class="film-layer film-wipe" data-film="wipe"><source media="(max-aspect-ratio:6/5)" srcset="images/film/car-dusty-m.webp"><img src="images/film/car-dusty.webp" width="1920" height="1072" fetchpriority="high" alt=""></picture>
+        <i class="film-line" aria-hidden="true"></i>
+      </div>
+      <div class="film-veil"></div>
+      <div class="film-veil film-veil--lead" data-veil="0"></div>
+      <div class="film-beat film-beat--lead" data-beat="0">
+        <span class="eyebrow">Mobile detailing · Emerald Coast</span>
+        <h1>Salt happens.</h1>
+        <p>Car, boat &amp; RV detailing across Fort Walton Beach, Destin, Navarre, Mary Esther &amp; Pensacola. <span class="film-more">You don't go anywhere. We bring the whole setup to you.</span></p>
+        <div class="film-cta">
+          <a class="btn btn-amber" href="#estimate">⚡ Get an instant estimate</a>
+          <a class="btn btn-emerald film-more" data-sms href="#">Text for a fast quote</a>
+        </div>
+        <div class="film-trust">
+          <a data-reviews href="#" target="_blank" rel="noopener"><b>★★★★★</b> 5.0 on Google</a>
+          <span>Cars · Boats · RVs</span>
+          <a class="film-skip" href="#pricing">See prices ↓</a>
+        </div>
+      </div>
+      <div class="film-beat" data-beat="1">
+        <h2>We come to you.</h2>
+        <p>Driveway, dock or office. The whole setup rolls up with us.</p>
+      </div>
+      <div class="film-beat" data-beat="2">
+        <h2>Look closer.</h2>
+        <p>Wash, polish and protection, done where you park.</p>
+      </div>
+      <span class="film-hint" aria-hidden="true">Scroll</span>
+    </div>
+  </div>
+
+  <!-- scene 2: the boat -->
+  <div class="film-scene film-scene--boat" data-scene="boat">
+    <div class="film-stage">
+      <div class="film-pic">
+        <picture class="film-layer"><source media="(max-aspect-ratio:6/5)" srcset="images/film/boat-clean-m.webp"><img src="images/film/boat-clean.webp" width="1920" height="1072" loading="lazy" decoding="async" alt="A white center-console boat on its trailer in a dark detailing studio."></picture>
+        <picture class="film-layer film-wipe" data-film="wipe"><source media="(max-aspect-ratio:6/5)" srcset="images/film/boat-dusty-m.webp"><img src="images/film/boat-dusty.webp" width="1920" height="1072" loading="lazy" decoding="async" alt=""></picture>
+        <picture class="film-layer film-fade" data-film="close"><source media="(max-aspect-ratio:6/5)" srcset="images/film/boat-close-clean-m.webp"><img src="images/film/boat-close-clean.webp" width="1920" height="1072" loading="lazy" decoding="async" alt=""></picture>
+        <picture class="film-layer film-fade film-wipe" data-film="wipe2"><source media="(max-aspect-ratio:6/5)" srcset="images/film/boat-close-dull-m.webp"><img src="images/film/boat-close-dull.webp" width="1920" height="1072" loading="lazy" decoding="async" alt=""></picture>
+        <i class="film-line" aria-hidden="true"></i>
+      </div>
+      <div class="film-veil"></div>
+      <div class="film-beat" data-beat="0">
+        <span class="eyebrow">Boat detailing · Emerald Coast</span>
+        <h2>Built for the coast.</h2>
+        <p>Salt, sand, sun and spilled bait. Gulf boats take a beating.</p>
+      </div>
+      <div class="film-beat" data-beat="1">
+        <h2>Dockside or driveway.</h2>
+        <p>At your slip, lift, trailer or storage lot.</p>
+      </div>
+      <div class="film-beat" data-beat="2">
+        <h2>Gel coat is the specialty.</h2>
+        <p>Oxidation removal and wax for hulls that live in the Gulf sun.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUICK QUOTE ============ -->
+<section class="book" id="book">
+  <div class="wrap book-in">
+    <div class="reveal">
+      <span class="eyebrow" style="color:#7DB1FF">Free · No obligation</span>
+      <h2>Done at your <span class="hl">driveway or dock.</span></h2>
+      <p class="lede">Three taps and it opens a text to us with the details filled in. Add a couple of photos and you'll get a straight price back, usually in about an hour.</p>
+    </div>
+    <div class="book-card reveal">
+      <div class="book-q"><span class="step-n">1</span> What are we detailing?</div>
+      <div class="chips" id="bookType">
+        <button type="button" class="chip" data-v="Car">Car</button>
+        <button type="button" class="chip" data-v="Truck">Truck</button>
+        <button type="button" class="chip" data-v="SUV">SUV</button>
+        <button type="button" class="chip" data-v="Boat">Boat</button>
+        <button type="button" class="chip" data-v="RV / Camper">RV / Camper</button>
+      </div>
+      <div class="book-q"><span class="step-n">2</span> <label for="bookCity">Where is it?</label></div>
+      <select id="bookCity">
+        <option value="">Pick your town…</option>
+        <option>Fort Walton Beach</option><option>Mary Esther</option><option>Destin</option><option>Navarre</option><option>Niceville</option><option>Miramar Beach</option><option>Santa Rosa Beach / 30A</option><option>Gulf Breeze</option><option>Shalimar</option><option>Okaloosa Island</option><option>Pensacola</option><option>Other nearby</option>
+      </select>
+      <div class="book-q"><span class="step-n">3</span> What does it need?</div>
+      <div class="chips" id="bookSvc">
+        <button type="button" class="chip" data-v="Full detail (in &amp; out)" data-for="road">Full detail (in &amp; out)</button>
+        <button type="button" class="chip" data-v="Interior detail" data-for="road">Interior</button>
+        <button type="button" class="chip" data-v="Exterior detail" data-for="road">Exterior</button>
+        <button type="button" class="chip" data-v="Boat detail" data-for="boat">Boat detail</button>
+        <button type="button" class="chip" data-v="RV / camper detail" data-for="rv">RV / camper detail</button>
+        <button type="button" class="chip" data-v="Not sure, recommend something">Not sure</button>
+      </div>
+      <a class="btn btn-amber book-send" id="bookSend" data-sms href="#">Text my request →</a>
+      <p class="book-note">Opens your texting app. Nothing is sent until you hit send.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<section class="strip" style="padding:0">
+  <div class="strip-in">
+    <div class="strip-cell"><div class="n">5.0</div><div class="l">Rated on Google</div></div>
+    <div class="strip-cell"><div class="n">100%</div><div class="l">Mobile — we come to you</div></div>
+    <div class="strip-cell"><div class="n">8+</div><div class="l">Cities served on the coast</div></div>
+    <div class="strip-cell"><div class="n">1hr</div><div class="l">Typical quote turnaround</div></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gal">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="color:var(--emerald)">The proof</span>
+      <h2>Real jobs, real photos</h2>
+      <p>Every photo here is from an SB Detailing job. Tap any photo to see it full-screen.</p>
+    </div>
+    <div class="gal-ba reveal">
+      <div class="ba" id="ba" aria-label="Before and after detailing slider">
+        <div class="ba-layer ba-after">
+          <img class="scene" src="images/real/seadoo-bow-after.jpg" width="884" height="663" fetchpriority="high" alt="The dark blue Sea-Doo's bow after oxidation removal and polish, with the gloss back.">
+        </div>
+        <div class="ba-layer ba-before" id="baBefore">
+          <img class="scene" src="images/real/seadoo-bow-before.jpg" width="624" height="468" alt="The bow of a dark blue Sea-Doo before detailing, chalky and faded from oxidation.">
+        </div>
+        <span class="ba-tag b">Before</span>
+        <span class="ba-tag a">After</span>
+        <div class="ba-handle" id="baHandle">
+          <div class="ba-knob">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg>
+          </div>
+        </div>
+        <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+      </div>
+      <p class="ba-note">↔ Drag to compare: a real Sea-Doo oxidation job.</p>
+    </div>
+    <div class="gal-grid">
+      <div class="shot reveal"><img class="scene" src="images/real/seadoo-side-before.jpg" width="624" height="832" loading="lazy" decoding="async" alt="The side of a dark blue Sea-Doo before detailing, dull and chalky from oxidation."><span class="lbl">Sea-Doo · before</span></div>
+      <div class="shot reveal"><img class="scene" src="images/real/seadoo-side-after.jpg" width="960" height="1040" loading="lazy" decoding="async" alt="The same side of the Sea-Doo after oxidation removal and polish."><span class="lbl">Sea-Doo · after</span></div>
+      <div class="shot reveal"><img class="scene" src="images/real/x5-foam.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="A white BMW X5 covered in foam during an SB Detailing job in a driveway."><span class="lbl">Foam wash</span></div>
+      <div class="shot reveal"><img class="scene" src="images/real/x5-front.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="The front of the white BMW X5 after an SB Detailing job."><span class="lbl">BMW X5</span></div>
+      <div class="shot reveal"><img class="scene" src="images/real/x5-side.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="The front corner and side of the white BMW X5 after an SB Detailing job."><span class="lbl">BMW X5</span></div>
+      <div class="shot reveal"><img class="scene" src="images/real/x5-rear.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="The side and rear of the white BMW X5 after an SB Detailing job."><span class="lbl">BMW X5</span></div>
+      <div class="shot reveal"><img class="scene" src="images/real/rangerover-door.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="A Range Rover's front seats and dash, seen through the open door on an SB Detailing job."><span class="lbl">Range Rover</span></div>
+      <div class="shot reveal"><img class="scene" src="images/real/rangerover-cargo.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="The cargo area of a Range Rover on an SB Detailing job."><span class="lbl">Range Rover</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What we do</span>
+      <h2>Detailing built for the coast</h2>
+      <p>Salt, sand, sun, and spilled bait — Gulf Coast vehicles and boats take a beating. Here's how we bring them back.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M5 17a2 2 0 0 1-2-2v-3l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v3a2 2 0 0 1-2 2M7 17v2M17 17v2"/></svg></div>
+        <h3>Interior Detail</h3>
+        <div class="price">from $150</div>
+        <p>Deep clean inside out — vacuum, steam, shampoo, and protect. Seat &amp; carpet extraction included.</p>
+        <div class="feat">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Seat &amp; carpet extraction</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Stain &amp; odor removal</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Leather &amp; trim conditioning</span>
+        </div>
+      </div>
+      <div class="svc svc-pop reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13l2-7h14l2 7M5 13h14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="8" cy="17" r="0"/></svg></div>
+        <h3>Full Detail · In &amp; Out</h3>
+        <div class="price">from $250</div>
+        <p>Our most complete package. Top-to-bottom on cars, trucks &amp; SUVs.</p>
+        <div class="feat">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Everything in interior detail</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Hand wash + wax / sealant</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Wheels, tires &amp; trim restored</span>
+        </div>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18s1-1 4-1 5 2 8 2 4-1 4-1M4 14l1.5-5h13L20 14M5 18l-1 3M19 18l1 3M12 4v5"/></svg></div>
+        <h3>Boat Detailing</h3>
+        <div class="price">from $15 / ft</div>
+        <p>Wash, oxidation &amp; salt removal, hull cleaning, and protective wax. Dockside or driveway.</p>
+        <div class="feat">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Wash · wash &amp; wax · compound &amp; wax</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Pontoons, center consoles &amp; PWC / jet skis</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Oxidation removal + marine add-ons</span>
+        </div>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 17h20M4 17V8a2 2 0 0 1 2-2h9l5 5v6M8 17v2M17 17v2M4 11h11"/></svg></div>
+        <h3>RV &amp; Camper Detailing</h3>
+        <div class="price">from $8 / ft</div>
+        <p>Wash, roof rinse, bug &amp; black-streak removal, and protective wax — done right at your site or storage lot.</p>
+        <div class="feat">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Wash · wash &amp; wax · oxidation removal</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Class A / B / C, travel trailers &amp; fifth wheels</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Interior deep cleans quoted from photos</span>
+        </div>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 21h10M12 3v4M8 7h8l1 6a5 5 0 0 1-10 0z"/></svg></div>
+        <h3>Exterior Detail</h3>
+        <div class="price">from $130</div>
+        <p>Hand wash, decontamination, and a wax or sealant for a deep, protected shine.</p>
+        <div class="feat">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Wheels, tires &amp; trim</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Bug, tar &amp; iron removal</span>
+        </div>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18M3 12h18"/></svg></div>
+        <h3>Paint Enhancement &amp; Polish</h3>
+        <div class="price">Text for quote</div>
+        <p>Machine cut &amp; polish to remove swirls, scratches, and oxidation — bring back deep gloss.</p>
+        <div class="feat">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Swirl &amp; scratch correction</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Perfect prep for a coating</span>
+        </div>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 .9-4.5 4.2 1 6L12 16l-5.5 3 1-6L3 8.9 9 8z"/></svg></div>
+        <h3>Ceramic Coating</h3>
+        <div class="price">Text for quote</div>
+        <p>Serious gloss and hydrophobic beading on paint that's been prepped right. Priced after SB sees the paint in person.</p>
+        <div class="feat">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Product confirmed at your in-person quote</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>UV, salt &amp; contaminant resistance</span>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text-dim);margin-top:26px;font-size:.95rem">Prices vary by size &amp; condition. Text a couple photos for a quote — usually back to you in about an hour.</p>
+  </div>
+</section>
+
+<!-- ============ PRICING TABLE ============ -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Straightforward pricing</span>
+      <h2>What it costs</h2>
+      <p>Starting prices by vehicle size, so you can ballpark it before you reach out. Text a couple photos and we'll send your price, usually in about an hour.</p>
+    </div>
+    <div class="ptable-wrap">
+      <table class="ptable">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Car / Sedan</th>
+            <th>Small SUV / Crossover</th>
+            <th>Truck / Large SUV</th>
+            <th>XL / 3-Row / Work Truck</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="svc-name">Exterior Detail<small>Wash, decontaminate, wax / sealant</small></span></td>
+            <td class="price">$130+</td><td class="price">$160+</td><td class="price">$190+</td><td class="price">$230+</td>
+          </tr>
+          <tr>
+            <td><span class="svc-name">Interior Detail<small>Vacuum, steam, shampoo, protect</small></span></td>
+            <td class="price">$150+</td><td class="price">$175+</td><td class="price">$210+</td><td class="price">$250+</td>
+          </tr>
+          <tr>
+            <td><span class="svc-name">Full Detail · In &amp; Out<small>Everything, top to bottom</small></span></td>
+            <td class="price">$250+</td><td class="price">$300+</td><td class="price">$360+</td><td class="price">$425+</td>
+          </tr>
+          <tr>
+            <td><span class="svc-name">Paint Enhancement / Polish<small>Cut &amp; polish — remove swirls, restore gloss</small></span></td>
+            <td class="price" colspan="4">Custom — text for a quote</td>
+          </tr>
+          <tr>
+            <td><span class="svc-name">Ceramic Coating<small>Gloss &amp; protection, product confirmed in person</small></span></td>
+            <td class="price" colspan="4">Custom — text for a quote</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ptable-note">All prices are starting points — final quote depends on condition &amp; size. Plenty of add-ons available too (just ask). Text a couple photos and you'll have a number back, usually in about an hour.</p>
+
+    <h3 class="incl-h">What each detail includes</h3>
+    <div class="ptable-wrap incl-wrap">
+      <table class="ptable incl">
+        <thead>
+          <tr><th>Included</th><th>Exterior</th><th>Interior</th><th>Full</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hand wash</td><td class="ck">✓</td><td class="no">—</td><td class="ck">✓</td></tr>
+          <tr><td>Bug, tar &amp; iron decon</td><td class="ck">✓</td><td class="no">—</td><td class="ck">✓</td></tr>
+          <tr><td>Wax or sealant</td><td class="ck">✓</td><td class="no">—</td><td class="ck">✓</td></tr>
+          <tr><td>Wheels, tires &amp; trim</td><td class="ck">✓</td><td class="no">—</td><td class="ck">✓</td></tr>
+          <tr><td>Vacuum &amp; steam</td><td class="no">—</td><td class="ck">✓</td><td class="ck">✓</td></tr>
+          <tr><td>Seat &amp; carpet shampoo + extraction</td><td class="no">—</td><td class="ck">✓</td><td class="ck">✓</td></tr>
+          <tr><td>Leather &amp; trim cleaned + conditioned</td><td class="no">—</td><td class="ck">✓</td><td class="ck">✓</td></tr>
+          <tr><td>Interior glass, plastics &amp; mats</td><td class="no">—</td><td class="ck">✓</td><td class="ck">✓</td></tr>
+          <tr><td><b>Starts at</b> (car / sedan)</td><td class="price">$130</td><td class="price">$150</td><td class="price">$250</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ptable-note">Seat &amp; carpet extraction comes standard in every Interior and Full Detail — not an add-on.</p>
+
+    <div class="sec-head reveal" style="margin-top:64px;margin-bottom:32px">
+      <span class="eyebrow">On the water</span>
+      <h2 style="font-size:clamp(1.6rem,4vw,2.3rem)">Boats &amp; watercraft</h2>
+      <p>Priced by the foot with a package minimum. Pontoons, center consoles, and jet skis / PWC all welcome.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18s1-1 4-1 5 2 8 2 4-1 4-1M4 14l1.5-5h13L20 14M5 18l-1 3M19 18l1 3M12 4v5"/></svg></div>
+        <h3>Detailed Boat Wash</h3>
+        <div class="price">from $15 / ft · $250 min</div>
+        <p>Thorough wash-down to strip salt, grime, and buildup — keeps her clean between bigger services.</p>
+      </div>
+      <div class="svc svc-best reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18s1-1 4-1 5 2 8 2 4-1 4-1M4 14l1.5-5h13L20 14M5 18l-1 3M19 18l1 3M12 4v5"/></svg></div>
+        <h3>Boat Wash &amp; Wax</h3>
+        <div class="price">from $22 / ft · $400 min</div>
+        <p>Full wash plus a protective wax for lasting gloss and far easier upkeep.</p>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18s1-1 4-1 5 2 8 2 4-1 4-1M4 14l1.5-5h13L20 14M5 18l-1 3M19 18l1 3M12 4v5"/></svg></div>
+        <h3>Compound &amp; Wax</h3>
+        <div class="price">from $30 / ft · $650 min</div>
+        <p>Cuts light oxidation and restores faded gel coat. Pricing climbs with heavier oxidation.</p>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18s1-1 4-1 5 2 8 2 4-1 4-1M4 14l1.5-5h13L20 14M5 18l-1 3M19 18l1 3M12 4v5"/></svg></div>
+        <h3>Gelcoat Restoration</h3>
+        <div class="price">Multi-day · quote after inspection</div>
+        <p>Chalky, faded hull past a compound? Wet-sanded, cut, polished, and sealed or ceramic-coated back to a deep gloss — priced as a project. <a href="https://sbdetailing850.autos/resources/boat-gelcoat-restoration-cost/" style="color:var(--emerald);text-decoration:underline">See what's involved &rarr;</a></p>
+      </div>
+    </div>
+    <p class="ptable-note">Pontoons, jet skis / PWC, and marine add-ons all available too. Text a few photos plus your boat's length for a quote; heavy oxidation gets its final number once SB sees it in person.</p>
+
+    <div class="sec-head reveal" style="margin-top:64px;margin-bottom:32px">
+      <span class="eyebrow">On the road</span>
+      <h2 style="font-size:clamp(1.6rem,4vw,2.3rem)">RVs &amp; campers</h2>
+      <p>Priced by the foot with a package minimum. Class A, B &amp; C motorhomes, travel trailers, and fifth wheels all welcome — at your home, campsite, or storage lot.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 17h20M4 17V8a2 2 0 0 1 2-2h9l5 5v6M8 17v2M17 17v2M4 11h11"/></svg></div>
+        <h3>RV Wash &amp; Roof Rinse</h3>
+        <div class="price">from $8 / ft · $200 min</div>
+        <p>Full hand wash plus roof rinse — strips bugs, black streaks, and road film between bigger services.</p>
+      </div>
+      <div class="svc svc-best reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 17h20M4 17V8a2 2 0 0 1 2-2h9l5 5v6M8 17v2M17 17v2M4 11h11"/></svg></div>
+        <h3>RV Wash &amp; Wax</h3>
+        <div class="price">from $15 / ft · $400 min</div>
+        <p>Complete wash plus a protective wax over the full body — UV and salt-air protection with lasting gloss.</p>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 17h20M4 17V8a2 2 0 0 1 2-2h9l5 5v6M8 17v2M17 17v2M4 11h11"/></svg></div>
+        <h3>Oxidation Removal &amp; Wax</h3>
+        <div class="price">from $28 / ft · $650 min</div>
+        <p>Machine compound to cut chalky, faded fiberglass and gel coat, sealed with wax. Priced by severity.</p>
+      </div>
+    </div>
+    <p class="ptable-note">Interior deep cleans and add-ons quoted from photos — RV interiors vary too much for a flat rate. Text a few photos plus your rig's length for a quote.</p>
+
+    <div class="sec-head reveal" style="margin-top:64px;margin-bottom:28px">
+      <span class="eyebrow">By application</span>
+      <h2 style="font-size:clamp(1.6rem,4vw,2.3rem)">SB Private Client</h2>
+      <p>For owners who'd rather it just always be handled — a standing, priority relationship instead of one-off bookings.</p>
+    </div>
+    <div class="svc-grid" style="grid-template-columns:1fr;max-width:760px;margin:0 auto">
+      <div class="svc reveal" style="text-align:left;border:1px solid var(--emerald);box-shadow:0 12px 34px -14px rgba(31,107,255,.55)">
+        <h3>The concierge tier</h3>
+        <div class="price" style="margin-bottom:14px">By application</div>
+        <ul style="list-style:none;padding:0;margin:0 0 22px;display:grid;gap:11px">
+          <li>✓ <b>SB personally</b> on your vehicles, boat &amp; RV — every visit</li>
+          <li>✓ <b>Priority scheduling</b> — front of the line when you need it</li>
+          <li>✓ A <b>direct line</b> to SB, not the general queue</li>
+          <li>✓ <b>Standing maintenance</b> on your schedule — it's just always handled</li>
+          <li>✓ First access to new services and the season's prime booking windows</li>
+        </ul>
+        <a class="btn btn-amber" data-sms data-sms-msg="I'd like to apply for SB Private Client." href="#">Apply for Private Client</a>
+      </div>
+    </div>
+    <p class="ptable-note">If that's you, text to start a conversation — priced to your vehicles and cadence.</p>
+  </div>
+</section>
+
+<!-- ============ INSTANT ESTIMATOR ============ -->
+<section id="estimate">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Free · about 30 seconds</span>
+      <h2>Get an instant estimate</h2>
+      <p>Answer a couple of quick questions and get a ballpark price right now. Then text it to us with a few photos and SB confirms your number.</p>
+    </div>
+    <div class="est-card reveal">
+      <div class="est-step" data-step="vehicle">
+        <div class="est-q"><span class="step-n">1</span> What are we detailing?</div>
+        <div class="chips" id="estVehicle">
+          <button type="button" class="chip" data-cat="car" data-size="0">Car / Sedan</button>
+          <button type="button" class="chip" data-cat="car" data-size="1">Small SUV / Crossover</button>
+          <button type="button" class="chip" data-cat="car" data-size="2">Truck / Large SUV</button>
+          <button type="button" class="chip" data-cat="car" data-size="3">XL / 3-Row / Work Truck</button>
+          <button type="button" class="chip" data-cat="boat">Boat</button>
+          <button type="button" class="chip" data-cat="rv">RV / Camper</button>
+          <button type="button" class="chip" data-cat="pwc">Jet Ski / PWC</button>
+        </div>
+      </div>
+
+      <div class="est-step hidden" data-step="service">
+        <div class="est-q"><span class="step-n">2</span> Which service?</div>
+        <div class="chips" id="estService">
+          <button type="button" class="chip" data-svc="exterior">Exterior Detail</button>
+          <button type="button" class="chip" data-svc="interior">Interior Detail</button>
+          <button type="button" class="chip" data-svc="full">Full Detail · In &amp; Out<span class="pop">Recommended</span></button>
+        </div>
+      </div>
+
+      <div class="est-step hidden" data-step="boatlen">
+        <div class="est-q"><span class="step-n">2</span> <span id="lenQ">How long is the boat?</span></div>
+        <div class="est-len"><input type="range" id="estFt" min="14" max="45" value="22"><span class="val"><span id="estFtVal">22</span> ft</span></div>
+      </div>
+
+      <div class="est-step hidden" data-step="boatpkg">
+        <div class="est-q"><span class="step-n">3</span> Which package?</div>
+        <div class="chips" id="estBoatPkg">
+          <button type="button" class="chip" data-pkg="wash">Detailed Wash</button>
+          <button type="button" class="chip" data-pkg="washwax">Wash &amp; Wax<span class="pop">Recommended</span></button>
+          <button type="button" class="chip" data-pkg="compound">Compound &amp; Wax</button>
+        </div>
+      </div>
+
+      <div class="est-step hidden" data-step="rvpkg">
+        <div class="est-q"><span class="step-n">3</span> Which package?</div>
+        <div class="chips" id="estRvPkg">
+          <button type="button" class="chip" data-pkg="wash">Wash &amp; Roof Rinse</button>
+          <button type="button" class="chip" data-pkg="washwax">Wash &amp; Wax<span class="pop">Recommended</span></button>
+          <button type="button" class="chip" data-pkg="compound">Oxidation Removal &amp; Wax</button>
+        </div>
+      </div>
+
+      <div class="est-step hidden" data-step="condition">
+        <div class="est-q"><span class="step-n" id="condN">3</span> What kind of shape is it in?</div>
+        <div class="chips" id="estCondition">
+          <button type="button" class="chip" data-cond="light">Light — just needs a refresh</button>
+          <button type="button" class="chip" data-cond="moderate">Moderate — normal wear &amp; dirt</button>
+          <button type="button" class="chip" data-cond="heavy">Heavy — pet hair, stains, oxidation</button>
+        </div>
+      </div>
+
+      <div class="est-step hidden" data-step="addons">
+        <div class="est-q"><span class="step-n" id="addN">4</span> Make it last? <span style="font-weight:400;color:var(--text-dim);font-size:.85rem">(optional · tap to add — updates your price)</span></div>
+        <div class="chips" id="estAddons"></div>
+      </div>
+
+      <div class="est-step hidden" data-step="photos">
+        <div class="est-q"><span class="step-n" id="photoN">5</span> Photos to text us <span style="font-weight:400;color:var(--text-dim);font-size:.85rem">(attach them in your messages app after you tap the button below)</span></div>
+        <div class="est-photos" id="estPhotos"></div>
+      </div>
+
+      <div class="est-result" id="estResult" style="display:none">
+        <div class="small">Your rough estimate</div>
+        <div class="est-range" id="estRange">—</div>
+        <div class="est-bd" id="estBreakdown"></div>
+        <div class="est-total" id="estTotal" style="display:none"></div>
+        <div class="est-oto" id="estOto" style="display:none"></div>
+        <div class="est-when">
+          <div class="est-when-q">When works best? <span>(optional)</span></div>
+          <div class="chips" id="estWhen">
+            <button type="button" class="chip" data-when="ASAP">ASAP</button>
+            <button type="button" class="chip" data-when="This week">This week</button>
+            <button type="button" class="chip" data-when="This weekend">This weekend</button>
+            <button type="button" class="chip" data-when="Next week">Next week</button>
+            <button type="button" class="chip" data-when="Flexible">Flexible</button>
+          </div>
+        </div>
+        <a class="btn btn-amber" id="estSend" href="#">Text my estimate to SB Detailing</a>
+        <div class="est-fine">Just a ballpark — final price is confirmed on site. Attach your photos to the text and we'll text back a quote, usually in about an hour, and set a time that works.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Dead simple</span>
+      <h2>How it works</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">1</div><h3>Text us a few photos</h3><p>Send pics of your car or boat and your zip. We send back a price, usually in about an hour.</p></div>
+      <div class="step reveal"><div class="num">2</div><h3>We come to you</h3><p>Pick a day. We roll up with the full mobile setup to your home, work, or marina slip.</p></div>
+      <div class="step reveal"><div class="num">3</div><h3>You get it back spotless</h3><p>Walk out to showroom-clean. Love it? Hop on a monthly plan and never think about it again.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PERKS: GIFT CARDS + MEMBERSHIP ============ -->
+<section class="perks" id="perks">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="color:var(--emerald)">More ways to shine</span>
+      <h2>Gift cards &amp; memberships</h2>
+      <p>Give the gift of a spotless ride, or keep yours that way year-round on a recurring schedule.</p>
+    </div>
+    <div class="perk-grid">
+      <div class="perk gift reveal">
+        <span class="ribbon">🎁 Gift cards</span>
+        <h3>The gift that gets used</h3>
+        <div class="price">Any amount</div>
+        <ul class="perk-feat">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Delivered by text or printed — your call</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Perfect for birthdays, holidays &amp; new-car owners</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Good toward any service, never expires</li>
+        </ul>
+        <a class="btn btn-amber" data-sms data-sms-msg="I'd like to buy a gift card." href="#">Text to buy a gift card</a>
+      </div>
+      <div class="perk member reveal">
+        <span class="ribbon">⭐ Membership</span>
+        <h3>Always-clean, on autopilot</h3>
+        <div class="price">Ask about recurring rates</div>
+        <ul class="perk-feat">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Recurring details on your schedule — ask about recurring-visit pricing</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Priority booking — you skip the line</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Set it and forget it — we keep the schedule</li>
+        </ul>
+        <a class="btn btn-emerald" data-sms data-sms-msg="I'm interested in a monthly membership plan." href="#">Ask about membership</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="areas" style="background:var(--sand)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Word on the coast</span>
+      <h2>Rated 5.0 on Google</h2>
+      <p>Read every review, word for word, on our Google profile.</p>
+    </div>
+    <div class="rev-cta">
+      <a class="btn btn-dark" data-reviews href="#" target="_blank" rel="noopener">Read all our reviews on Google</a>
+      <p style="margin-top:14px;font-size:.98rem;color:var(--text-dim)">Had your car, boat, or RV detailed by us? <a data-review href="#" target="_blank" rel="noopener" style="color:var(--emerald-deep);font-weight:700;border-bottom:1px solid rgba(31,107,255,.35)">Leave an honest review →</a> A 60-second review is the biggest way you can help a local business.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFERRAL ============ -->
+<style>
+  .referral{background:var(--ink);color:#fff;padding:60px 0;position:relative;overflow:hidden}
+  .referral::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 120% at 85% -10%,rgba(31,107,255,.28),transparent 55%);pointer-events:none}
+  .referral .wrap{position:relative;z-index:2}
+  .ref-card{max-width:720px;margin:0 auto;text-align:center}
+  .ref-card h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;margin:.35em 0 .4em}
+  .ref-card p{color:#c7d2df;font-size:1.1rem;max-width:52ch;margin:0 auto 24px}
+  .ref-card p b{color:#fff}
+  .ref-cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .ref-fine{display:block;margin-top:18px;color:#8b98a7;font-size:.9rem}
+  .ref-badge{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:1.05rem;color:#fff;background:rgba(31,107,255,.18);border:1px solid rgba(31,107,255,.4);padding:8px 16px;border-radius:999px}
+</style>
+<section class="referral" id="refer">
+  <div class="wrap">
+    <div class="ref-card reveal">
+      <span class="ref-badge">🎁 $25 for you · $25 for them</span>
+      <h2>Know someone whose car or boat needs help?</h2>
+      <p>Send them our way and <b>you both get $25 off</b> — they save on their first detail, you save on your next one. No limit: every friend who books earns you another $25 off your next detail.</p>
+      <div class="ref-cta-row">
+        <a class="btn btn-amber" href="https://sbdetailing850.autos/refer/">See how it works</a>
+        <a class="btn btn-emerald" href="sms:?&amp;body=SB%20Detailing%20comes%20to%20you%3A%20cars%2C%20boats%2C%20RVs.%20Text%20them%20for%20a%20quote%20and%20mention%20my%20name%2C%20we%20both%20get%20%2425%20off%3A%20https%3A%2F%2Fsbdetailing850.autos%2F">Text a friend about us</a>
+      </div>
+      <small class="ref-fine">Your friend just mentions your name when they text us — nothing to sign up for, we track it from there.</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Good to know</span>
+      <h2>Frequently asked questions</h2>
+      <p>Quick answers to the things people ask most. Don't see yours? Just text us.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">How do I get a price?
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Text us 2–3 photos of your car, boat, or RV (plus its length if it's a boat or rig) and your city. You'll get a straight price back, usually in about an hour. Heavy oxidation, polishing and coatings get their final number once SB sees them in person. The <a href="#estimate" style="color:var(--emerald-deep);font-weight:600">instant estimator above</a> gives you a ballpark in 30 seconds.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Do I need to provide water or power?
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="faq-a"><p>For most services we use a standard outdoor spigot and outlet, and we'll confirm what we need when you book. No hookup where it's parked? Tell us when you text, and we'll work out a plan before the day.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">How long does a detail take?
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="faq-a"><p>An exterior detail usually takes about 1.5 to 3 hours, an interior about 2 to 3.5, and a full in-&amp;-out about 3.5 to 6, depending on size and condition. Boats go by length and condition — you'll get a time window with your quote.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Do you detail RVs and campers?
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Yes — Class A, B &amp; C motorhomes, travel trailers, and fifth wheels. We come to your home, campsite, or storage lot anywhere on the Emerald Coast. Exterior packages are priced by the foot (see pricing above); interiors are quoted from a few photos since layouts vary so much. Gulf humidity and salt air are brutal on gel coat — a wash &amp; wax twice a season helps keep oxidation from setting in.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">Can you detail my boat at the marina, dock, or on a lift?
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Yes — slip, dock, lift, trailer, or driveway. Tell us the marina and slip number when you book. Some marinas have rules for outside detailers, so we'll check with yours before the day.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">What areas do you cover?
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Fort Walton Beach, Mary Esther, Destin, Miramar Beach, Santa Rosa Beach and 30A, Navarre, Gulf Breeze, Niceville, Shalimar, Okaloosa Island, Pensacola — and everywhere in between. If you're anywhere on the Emerald Coast, just ask.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">How do I pay?
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Cash, card, and the major mobile payments (Apple Pay, Venmo, Zelle). Payment is due when the job's done and you're happy with it.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">What if it rains?
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Light overcast is no problem. For heavy rain we'll reschedule at no charge — we'd rather do the finish right than rush it.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">How often should I get detailed?
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="faq-a"><p>For Gulf Coast vehicles we recommend a full detail every 3–4 months with a wash &amp; wax in between. Salt and sun are rough out here — a monthly plan keeps it ahead of the damage. See the full schedule for <a href="https://sbdetailing850.autos/resources/how-often-detail-car-salt-air/" style="color:var(--emerald-deep);font-weight:600">cars</a> and <a href="https://sbdetailing850.autos/resources/how-often-detail-boat-salt-water/" style="color:var(--emerald-deep);font-weight:600">boats</a>.</p></div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:26px;font-size:1.05rem">Want the full picture? Read our <a href="https://sbdetailing850.autos/resources/" style="color:var(--emerald-deep);font-weight:700">Emerald Coast detailing guides</a> — real answers on salt-air care, ceramic vs wax, oxidation &amp; local pricing.</p>
+  </div>
+</section>
+
+<!-- ============ SERVICE AREA ============ -->
+<section class="areas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Where we roll</span>
+      <h2>Serving the Emerald Coast</h2>
+      <p>Mobile to your driveway, office, or marina across these cities — and everywhere in between.</p>
+    </div>
+    <div class="area-tags">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Fort Walton Beach</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Mary Esther</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Destin</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Navarre</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Niceville</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Miramar Beach</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Santa Rosa Beach</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Gulf Breeze</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Shalimar</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Okaloosa Island</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Pensacola</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUOTE FORM ============ -->
+<section class="quote" id="quote">
+  <div class="wrap quote-grid">
+    <div class="reveal">
+      <span class="eyebrow" style="color:var(--emerald)">Free · No obligation</span>
+      <h2>Get your quote</h2>
+      <p class="lede">Fill this out and it opens a ready-to-send text straight to us. Or just call — whatever's easier. Quotes come back in about an hour.</p>
+      <div class="quote-call">
+        <a class="btn btn-emerald" data-call href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.7 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.74a2 2 0 0 1 2.11-.45c.74.34 1.53.57 2.34.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call now
+        </a>
+        <span class="big" data-callnum>Call</span>
+      </div>
+    </div>
+    <div class="form reveal">
+      <div class="row two">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" type="text" placeholder="First name"></div>
+        <div class="field"><label for="f-city">City</label>
+          <select id="f-city">
+            <option value="">Select…</option>
+            <option>Fort Walton Beach</option><option>Mary Esther</option><option>Destin</option>
+            <option>Navarre</option><option>Niceville</option><option>Miramar Beach</option><option>Santa Rosa Beach / 30A</option><option>Gulf Breeze</option><option>Shalimar</option>
+            <option>Okaloosa Island</option><option>Pensacola</option><option>Other nearby</option>
+          </select>
+        </div>
+      </div>
+      <div class="row two">
+        <div class="field"><label for="f-type">Vehicle / vessel</label>
+          <select id="f-type"><option value="">Select…</option><option>Car</option><option>Truck</option><option>SUV</option><option>Boat</option><option>RV / Camper</option></select>
+        </div>
+        <div class="field"><label for="f-svc">Service</label>
+          <select id="f-svc"><option value="">Select…</option><option>Full detail (in &amp; out)</option><option>Interior detail</option><option>Exterior detail</option><option>Paint enhancement / polish</option><option>Ceramic coating</option><option>Boat detail</option><option>RV / camper detail</option><option>Monthly membership</option><option>Not sure — recommend something</option></select>
+        </div>
+      </div>
+      <div class="field"><label for="f-msg">Anything else? (condition, size, when you need it)</label><textarea id="f-msg" placeholder="e.g. 24ft pontoon, heavy oxidation, hoping for this weekend"></textarea></div>
+      <button class="btn btn-amber" id="f-submit" type="button">Text my quote request →</button>
+      <p class="fine">Opens your messaging app with the details filled in. No spam, ever.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a class="logo" href="#top" style="margin-bottom:14px"><span class="mark"><img src="images/logo.png" alt="SB Detailing logo" width="34" height="34"></span><span style="color:#fff">SB Detailing<small>Emerald Coast</small></span></a>
+      <p style="max-width:24em">Mobile car, boat &amp; RV detailing across the Emerald Coast. We bring the shine to you — driveway, office, dock, or campsite.</p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <a href="#services">Full detail</a>
+      <a href="#services">Interior &amp; extraction</a>
+      <a href="#services">Boat detailing</a>
+      <a href="#services">RV &amp; camper detailing</a>
+      <a href="#estimate">Instant estimate</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#perks">Gift cards &amp; plans</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://sbdetailing850.autos/resources/">Detailing guides</a>
+    </div>
+    <div>
+      <h4>Get in touch</h4>
+      <a data-call href="#" data-callnum>Call us</a>
+      <a data-sms href="#">Text for a quote</a>
+      <a href="https://sbdetailing850.autos/refer/">Refer a friend &amp; save $25</a>
+      <a data-review href="#" target="_blank" rel="noopener">Leave an honest review</a>
+      <a href="#quote">Quote form</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="yr"></span> SB Detailing · Fort Walton Beach, FL</span>
+    <span>Serving Destin · Navarre · Mary Esther · Pensacola</span>
+  </div>
+</footer>
+
+<!-- ============ STICKY MOBILE BAR ============ -->
+<div class="mobile-bar">
+  <a class="mb-call" data-call href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.7 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.74a2 2 0 0 1 2.11-.45c.74.34 1.53.57 2.34.7A2 2 0 0 1 22 16.92z"/></svg>Call</a>
+  <a class="mb-text" data-sms href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text quote</a>
+</div>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-label="Photo viewer" aria-modal="true">
+  <button class="lb-close" id="lbClose" aria-label="Close viewer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+  </button>
+  <div class="lb-inner">
+    <div class="lb-stage" id="lbStage"></div>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
+</div>
+
+<!-- ============ LOCAL SEO SCHEMA ============ -->
+<script type="application/ld+json" id="schema">
+{
+  "@context":"https://schema.org",
+  "@type":"AutoDetailing",
+  "name":"SB Detailing",
+  "image":"https://sbdetailing850.autos/images/logo.png",
+  "telephone":"+18507374302",
+  "priceRange":"$$",
+  "areaServed":["Fort Walton Beach FL","Mary Esther FL","Destin FL","Navarre FL","Niceville FL","Shalimar FL","Okaloosa Island FL","Pensacola FL","Gulf Breeze FL","Miramar Beach FL","Santa Rosa Beach FL"],
+  "address":{"@type":"PostalAddress","addressLocality":"Fort Walton Beach","addressRegion":"FL","addressCountry":"US"},
+  "url":"https://sbdetailing850.autos/",
+  "hasMap":"https://www.google.com/maps?cid=5271908711659422809",
+  "sameAs":["https://maps.google.com/?cid=5271908711659422809"],
+  "description":"Professional mobile car, boat, and RV detailing on the Emerald Coast. We come to you — driveway, office, dock, or campsite.",
+  "hasOfferCatalog":{
+    "@type":"OfferCatalog",
+    "name":"Detailing services",
+    "itemListElement":[
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Full car detail (interior & exterior)"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Interior detail with extraction"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Exterior detail with wax or sealant"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Boat detailing and oxidation removal"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"RV and camper detailing"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Paint enhancement and polish"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Ceramic coating"}}
+    ]
+  }
+}
+</script>
+
+<script>
+/* ============================================================
+   EDIT THIS ONE BLOCK — everything updates automatically.
+   ============================================================ */
+const CONFIG = {
+  phone: "850-737-4302",                 // <-- your real number
+  businessName: "SB Detailing",
+  reviewLink: "https://g.page/r/CVlEv54KlSlJEBM/review",  // <-- WRITE a review: past customers only
+  reviewsUrl: "https://www.google.com/maps/search/?api=1&query=SB%20Detailing&query_place_id=ChIJq9g6f58bHmoRWUS_ngqVKUk"  // <-- READ the reviews: prospects
+};
+
+(function(){
+  const digits = CONFIG.phone.replace(/[^\d]/g,"");
+  const tel = "+1" + digits.replace(/^1/,"");
+
+  // wire up all call links
+  document.querySelectorAll("[data-call]").forEach(a=>a.setAttribute("href","tel:"+tel));
+  document.querySelectorAll("[data-callnum]").forEach(el=>el.textContent=CONFIG.phone);
+
+  // review links
+  document.querySelectorAll("[data-review]").forEach(a=>a.setAttribute("href",CONFIG.reviewLink));
+  document.querySelectorAll("[data-reviews]").forEach(a=>a.setAttribute("href",CONFIG.reviewsUrl));
+
+  // base SMS
+  function smsHref(body){
+    const b = encodeURIComponent(body);
+    // works across iOS & Android
+    return "sms:"+tel+"?&body="+b;
+  }
+  const defaultMsg = "Hi "+CONFIG.businessName+", I'd like a detailing quote. ";
+  document.querySelectorAll("[data-sms]").forEach(a=>{
+    const custom = a.getAttribute("data-sms-msg");
+    a.setAttribute("href", smsHref(custom ? "Hi "+CONFIG.businessName+", "+custom : defaultMsg));
+  });
+
+  /* ---- Google Ads conversion: a lead = tapping a text/call quote CTA ---- */
+  function reportLead(){
+    if(typeof gtag==="function"){
+      gtag('event','conversion',{'send_to':'AW-11136335187/doe1COjMr8ccENP6m74p'});
+    }
+  }
+  // Fire on any quote-intent CTA: text links, call links, and the estimate "text" button.
+  document.addEventListener("click",function(e){
+    if(e.target.closest("[data-sms],[data-call],#estSend")) reportLead();
+  });
+
+  // schema phone
+  try{
+    const s = JSON.parse(document.getElementById("schema").textContent);
+    s.telephone = tel; document.getElementById("schema").textContent = JSON.stringify(s);
+  }catch(e){}
+
+  // year
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* ---- before/after slider ---- */
+  const range=document.getElementById("baRange"),
+        before=document.getElementById("baBefore"),
+        handle=document.getElementById("baHandle");
+  function setBA(v){
+    before.style.clipPath="inset(0 "+(100-v)+"% 0 0)";
+    handle.style.left=v+"%";
+  }
+  if(range && before && handle){ /* guarded: runs only when the slider is on the page */
+    range.addEventListener("input",e=>setBA(e.target.value));
+    setBA(50);
+  }
+
+  /* ---- quote form -> SMS ---- */
+  document.getElementById("f-submit").addEventListener("click",function(){
+    const g=id=>document.getElementById(id).value.trim();
+    let parts=[];
+    parts.push("Hi "+CONFIG.businessName+", I'd like a quote.");
+    if(g("f-name")) parts.push("Name: "+g("f-name"));
+    if(g("f-type")) parts.push("Vehicle: "+g("f-type"));
+    if(g("f-svc")) parts.push("Service: "+g("f-svc"));
+    if(g("f-city")) parts.push("City: "+g("f-city"));
+    if(g("f-msg")) parts.push("Details: "+g("f-msg"));
+    reportLead();
+    window.location.href=smsHref(parts.join("\n"));
+  });
+
+  /* ---- faq accordion ---- */
+  document.querySelectorAll(".faq-q").forEach(q=>{
+    q.addEventListener("click",()=>{
+      const item=q.parentElement,
+            ans=item.querySelector(".faq-a"),
+            open=item.classList.toggle("open");
+      ans.style.maxHeight = open ? ans.scrollHeight+"px" : null;
+      q.setAttribute("aria-expanded", open);
+    });
+  });
+
+  /* ---- gallery lightbox ---- */
+  const shots=[...document.querySelectorAll(".gal .shot")],
+        lb=document.getElementById("lb"),
+        lbStage=document.getElementById("lbStage"),
+        lbCap=document.getElementById("lbCap");
+  let lbIdx=0;
+  function openLB(i){
+    lbIdx=(i+shots.length)%shots.length;
+    const shot=shots[lbIdx],
+          media=shot.querySelector("img,svg").cloneNode(true);
+    media.removeAttribute("class");
+    lbStage.innerHTML=""; lbStage.appendChild(media);
+    const lbl=shot.querySelector(".lbl");
+    lbCap.textContent=lbl?lbl.textContent:"";
+    lb.classList.add("open"); lb.setAttribute("aria-hidden","false");
+    document.body.style.overflow="hidden";
+  }
+  function closeLB(){
+    lb.classList.remove("open"); lb.setAttribute("aria-hidden","true");
+    document.body.style.overflow="";
+  }
+  shots.forEach((s,i)=>{
+    s.setAttribute("tabindex","0");
+    s.setAttribute("role","button");
+    s.addEventListener("click",()=>openLB(i));
+    s.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLB(i);}});
+  });
+  document.getElementById("lbClose").addEventListener("click",closeLB);
+  document.getElementById("lbPrev").addEventListener("click",()=>openLB(lbIdx-1));
+  document.getElementById("lbNext").addEventListener("click",()=>openLB(lbIdx+1));
+  lb.addEventListener("click",e=>{if(e.target===lb)closeLB();});
+  document.addEventListener("keydown",e=>{
+    if(!lb.classList.contains("open"))return;
+    if(e.key==="Escape")closeLB();
+    else if(e.key==="ArrowLeft")openLB(lbIdx-1);
+    else if(e.key==="ArrowRight")openLB(lbIdx+1);
+  });
+
+  /* ---- scroll reveal ---- */
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});
+  },{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+})();
+</script>
+
+<!-- ============ INSTANT ESTIMATOR LOGIC ============ -->
+<script>
+(function(){
+  const card = document.querySelector(".est-card");
+  if(!card) return;
+
+  const tel = "+1" + CONFIG.phone.replace(/[^\d]/g,"").replace(/^1/,"");
+
+  const SIZES = ["Car / Sedan","Small SUV / Crossover","Truck / Large SUV","XL / 3-Row / Work Truck"];
+  const SVC = {
+    exterior:{label:"Exterior Detail", bySize:[130,160,190,230]},
+    interior:{label:"Interior Detail", bySize:[150,175,210,250]},
+    full:    {label:"Full Detail (In & Out)", bySize:[250,300,360,425]}
+  };
+  const BOAT = {
+    wash:    {label:"Detailed Boat Wash", perFt:15, min:250},
+    washwax: {label:"Boat Wash & Wax", perFt:22, min:400},
+    compound:{label:"Compound & Wax", perFt:30, min:650}
+  };
+  const RV = {
+    wash:    {label:"RV Wash & Roof Rinse", perFt:8, min:200},
+    washwax: {label:"RV Wash & Wax", perFt:15, min:400},
+    compound:{label:"Oxidation Removal & Wax", perFt:28, min:650}
+  };
+  const LEN = {
+    boat:{min:14, max:45, start:22, q:"How long is the boat?"},
+    rv:  {min:16, max:45, start:28, q:"How long is the RV?"}
+  };
+  const COND = {
+    light:   {label:"Light", mult:1.0},
+    moderate:{label:"Moderate", mult:1.18},
+    heavy:   {label:"Heavy", mult:1.4}
+  };
+  // Priced add-on ladder (owner-tunable). price = flat add; from:true = "starting at" floor;
+  // quote:true = "quote after inspection" (adds nothing to the numeric total, flagged in the text).
+  const ADDONS = {
+    car: [
+      {k:"ceramic-spray", label:"Ceramic spray sealant",   price:60,  blurb:"gloss + water-beading protection"},
+      {k:"paint-enhance", label:"Paint enhancement / 1-step polish", price:150, from:true, blurb:"cuts swirls & haze"},
+      {k:"headlight",     label:"Headlight restoration",   price:75,  note:"/pair", blurb:"clears yellowed, hazy lenses"},
+      {k:"pet-hair",      label:"Pet hair removal",        price:40,  from:true, blurb:"embedded fur & dander"},
+      {k:"engine-bay",    label:"Engine bay cleaning",     price:50,  blurb:"clean, dressed, photo-ready"},
+      {k:"interior-seal", label:"Interior protectant",     price:50,  blurb:"fabric + leather sealed against spills"}
+    ],
+    boat: [
+      {k:"ceramic-marine",label:"Ceramic marine spray sealant", price:150, from:true, blurb:"slick, easy-rinse gloss"},
+      {k:"vinyl-seats",   label:"Vinyl deep clean + condition", price:75, from:true, blurb:"helps prevent cracking & mildew"},
+      {k:"metal-polish",  label:"Metal & chrome polish",   price:60,  from:true, blurb:"rails, cleats, hardware"},
+      {k:"boat-oxidation",label:"Heavy oxidation removal", quote:true, blurb:"chalky, faded gelcoat"},
+      {k:"boat-ceramic",  label:"Ceramic coating",         quote:true, blurb:"product confirmed in person"}
+    ],
+    rv: [
+      {k:"ceramic-rv",    label:"Ceramic spray sealant",   price:120, from:true, blurb:"UV + oxidation shield"},
+      {k:"roof-treat",    label:"Roof deep clean + protectant", price:150, from:true, blurb:"where oxidation starts"},
+      {k:"awning",        label:"Awning clean & treat",    price:75,  from:true, blurb:"washed & UV-treated"},
+      {k:"rv-oxidation",  label:"Heavy oxidation removal", quote:true, blurb:"chalky, faded surfaces"},
+      {k:"rv-ceramic",    label:"Ceramic coating",         quote:true, blurb:"product confirmed in person"}
+    ]
+  };
+  // The one upgrade featured as the on-result offer (highest-margin "make it last" play).
+  const RECO = { car:"ceramic-spray", boat:"ceramic-marine", rv:"ceramic-rv" };
+  // Format an add-on's price the same way everywhere (menu, upgrade block, text).
+  const priceLabel = a => a.quote ? "quote after inspection" : (a.from?"from ":"")+"+$"+a.price+(a.note||"");
+  const PHOTO_SETS = {
+    car: ["Front 3/4","Rear 3/4","Interior front","Interior back","Problem spots"],
+    boat:["Bow / front","Side profile","Hull","Deck / console","Problem spots"],
+    rv:  ["Front","Full side profile","Rear","Interior","Problem spots"],
+    pwc: ["Both sides","Seat / deck","Hull","Problem spots"]
+  };
+
+  const state = {cat:null, size:null, svc:null, ft:22, pkg:null, cond:null, addons:new Set(), photos:0, when:null};
+
+  const $ = s => card.querySelector(s);
+  const step = name => card.querySelector('[data-step="'+name+'"]');
+  const show = (name,on) => step(name).classList.toggle("hidden", !on);
+  const round5 = n => Math.round(n/5)*5;
+
+  function activate(group, btn){
+    group.querySelectorAll(".chip").forEach(b=>b.classList.remove("active"));
+    if(btn) btn.classList.add("active");
+  }
+
+  // Step 1: vehicle
+  $("#estVehicle").addEventListener("click", e=>{
+    const b = e.target.closest(".chip"); if(!b) return;
+    activate($("#estVehicle"), b);
+    state.cat = b.dataset.cat;
+    state.size = b.dataset.size!=null ? +b.dataset.size : null;
+    state.svc = state.pkg = state.cond = null;
+    activate($("#estService")); activate($("#estBoatPkg")); activate($("#estRvPkg")); activate($("#estCondition"));
+
+    const isCar = state.cat==="car", isBoat = state.cat==="boat", isRv = state.cat==="rv", isPwc = state.cat==="pwc";
+    const hasLen = isBoat || isRv;
+    if(hasLen){
+      const L = LEN[state.cat], ftEl = $("#estFt");
+      ftEl.min = L.min; ftEl.max = L.max; ftEl.value = L.start;
+      state.ft = L.start; $("#estFtVal").textContent = L.start;
+      $("#lenQ").textContent = L.q;
+    }
+    show("service", isCar);
+    show("boatlen", hasLen);
+    show("boatpkg", isBoat);
+    show("rvpkg", isRv);
+    show("condition", isCar || hasLen);
+    show("addons", isCar || isRv || isBoat);
+    buildAddons(state.cat);
+    $("#condN").textContent = hasLen ? "4" : "3";
+    $("#addN").textContent = hasLen ? "5" : "4";
+    $("#photoN").textContent = isPwc ? "2" : (isCar ? "5" : "6");
+    buildPhotos(isPwc ? "pwc" : state.cat);
+    show("photos", true);
+    render();
+  });
+
+  // Step 2: car service
+  $("#estService").addEventListener("click", e=>{
+    const b = e.target.closest(".chip"); if(!b) return;
+    activate($("#estService"), b); state.svc = b.dataset.svc; render();
+  });
+
+  // Boat length
+  $("#estFt").addEventListener("input", e=>{ state.ft = +e.target.value; $("#estFtVal").textContent = state.ft; render(); });
+
+  // Boat package
+  $("#estBoatPkg").addEventListener("click", e=>{
+    const b = e.target.closest(".chip"); if(!b) return;
+    activate($("#estBoatPkg"), b); state.pkg = b.dataset.pkg; render();
+  });
+
+  // RV package
+  $("#estRvPkg").addEventListener("click", e=>{
+    const b = e.target.closest(".chip"); if(!b) return;
+    activate($("#estRvPkg"), b); state.pkg = b.dataset.pkg; render();
+  });
+
+  // Condition
+  $("#estCondition").addEventListener("click", e=>{
+    const b = e.target.closest(".chip"); if(!b) return;
+    activate($("#estCondition"), b); state.cond = b.dataset.cond; render();
+  });
+
+  // Add-ons (multi-toggle) — data-add is the add-on key
+  $("#estAddons").addEventListener("click", e=>{
+    const b = e.target.closest(".chip"); if(!b) return;
+    b.classList.toggle("active");
+    const v = b.dataset.add;
+    b.classList.contains("active") ? state.addons.add(v) : state.addons.delete(v);
+    render();
+  });
+
+  // Timing preference (optional, single choice; tap again to clear). A preference only, SB confirms the time by text.
+  $("#estWhen").addEventListener("click", e=>{
+    const b = e.target.closest(".chip"); if(!b) return;
+    const same = state.when === b.dataset.when;
+    activate($("#estWhen"), same ? null : b);
+    state.when = same ? null : b.dataset.when;
+    render();
+  });
+
+  // Render the priced add-on menu for the chosen category
+  function buildAddons(cat){
+    const wrap = $("#estAddons"); wrap.innerHTML=""; state.addons.clear();
+    (ADDONS[cat]||[]).forEach(a=>{
+      const b = document.createElement("button");
+      b.type="button"; b.className="chip"; b.dataset.add=a.k;
+      if(a.quote){
+        b.innerHTML = a.label+'<span class="sub">'+(a.blurb?a.blurb+' · ':'')+'quote after inspection</span>';
+      } else {
+        b.innerHTML = a.label+' <span class="p">'+priceLabel(a)+'</span>'+(a.blurb?'<span class="sub">'+a.blurb+'</span>':'');
+      }
+      wrap.appendChild(b);
+    });
+  }
+  const addonList = cat => ADDONS[cat]||[];
+  const addonOf = (cat,k) => addonList(cat).find(x=>x.k===k);
+
+  // Photos: a checklist of shots to attach in the text (an sms: link cannot carry files)
+  function buildPhotos(kind){
+    const wrap = $("#estPhotos"); wrap.innerHTML="";
+    (PHOTO_SETS[kind]||PHOTO_SETS.car).forEach(lbl=>{
+      const slot = document.createElement("div");
+      slot.className="photo-slot";
+      slot.innerHTML =
+        '<span class="ph-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg></span>'+
+        '<span>'+lbl+'</span>';
+      wrap.appendChild(slot);
+    });
+  }
+
+  function render(){
+    const res = $("#estResult"), rangeEl = $("#estRange"), bdEl = $("#estBreakdown");
+    let low=null, high=null, bd="", ready=false, custom=false;
+
+    if(state.cat==="car" && state.svc && state.cond){
+      const base = SVC[state.svc].bySize[state.size];
+      const m = COND[state.cond].mult;
+      low = round5(base*m); high = round5(low*1.22); ready=true;
+      bd = SVC[state.svc].label+" · "+SIZES[state.size]+" · "+COND[state.cond].label+" condition";
+    } else if(state.cat==="boat" && state.pkg && state.cond){
+      const p = BOAT[state.pkg];
+      const base = Math.max(p.min, p.perFt*state.ft);
+      const m = COND[state.cond].mult;
+      low = round5(base*m); high = round5(low*1.2); ready=true;
+      bd = p.label+" · "+state.ft+" ft · "+COND[state.cond].label+" condition";
+    } else if(state.cat==="rv" && state.pkg && state.cond){
+      const p = RV[state.pkg];
+      const base = Math.max(p.min, p.perFt*state.ft);
+      const m = COND[state.cond].mult;
+      low = round5(base*m); high = round5(low*1.2); ready=true;
+      bd = p.label+" · "+state.ft+" ft · "+COND[state.cond].label+" condition";
+    } else if(state.cat==="pwc"){
+      ready=true; custom=true;
+      bd = "Jet ski / PWC — we'll quote it fast from your photos.";
+    }
+
+    if(!ready){ res.style.display="none"; return; }
+
+    if(custom){
+      rangeEl.classList.add("muted"); rangeEl.textContent="Custom quote";
+    } else {
+      rangeEl.classList.remove("muted");
+      rangeEl.textContent = "$"+low+" – $"+high;
+    }
+    bdEl.textContent = bd;
+
+    // ---- add-on ladder: sum selected, show running total + featured upgrade ----
+    let addSum = 0, softTotal = false; const addPicked = [];
+    if(!custom){
+      state.addons.forEach(k=>{ const a = addonOf(state.cat,k); if(!a) return;
+        addPicked.push(a);
+        if(a.quote){ softTotal = true; }
+        else { addSum += a.price; if(a.from) softTotal = true; }
+      });
+    }
+    const totalEl = $("#estTotal"), otoEl = $("#estOto");
+    if(addPicked.length && !custom){
+      totalEl.style.display="block";
+      totalEl.innerHTML = 'With your add-ons: <b>$'+(low+addSum)+' – $'+(high+addSum)+(softTotal?'+':'')+'</b>'
+        + (softTotal ? '<span style="display:block;font-weight:500;font-size:.82rem;color:#aab8e8;margin-top:3px">Add-on pricing starts here — SB confirms the final number from your photos or on site.</span>' : '');
+    } else { totalEl.style.display="none"; }
+
+    // featured upgrade (the OTO) — highest-margin "make it last" option; doubles as a nudge if nothing picked
+    const reco = (!custom && RECO[state.cat]) ? addonOf(state.cat, RECO[state.cat]) : null;
+    if(reco){
+      const added = state.addons.has(reco.k);
+      otoEl.style.display="flex"; otoEl.classList.toggle("added", added);
+      otoEl.innerHTML =
+        '<div><div class="t">'+(added?'✓ Added — ':'✦ Make it last — ')+reco.label+' <span style="opacity:.85">'+priceLabel(reco)+'</span></div>'+
+        '<div class="d">'+reco.blurb+'</div></div>'+
+        '<button type="button" id="otoBtn">'+(added?'Remove':'Add it')+'</button>';
+      $("#otoBtn").onclick = ()=>{
+        const on = !state.addons.has(reco.k);
+        on ? state.addons.add(reco.k) : state.addons.delete(reco.k);
+        const chip = card.querySelector('#estAddons .chip[data-add="'+reco.k+'"]');
+        if(chip) chip.classList.toggle("active", on);
+        render();
+      };
+    } else { otoEl.style.display="none"; }
+
+    res.style.display="block";
+
+    // ---- build SMS (itemized, with running total) ----
+    const lines = ["Hi "+CONFIG.businessName+", here's my instant estimate request:"];
+    if(state.cat==="car") lines.push("Vehicle: "+SIZES[state.size]+" — "+SVC[state.svc].label);
+    else if(state.cat==="boat") lines.push("Boat: "+state.ft+" ft — "+BOAT[state.pkg].label);
+    else if(state.cat==="rv") lines.push("RV: "+state.ft+" ft — "+RV[state.pkg].label);
+    else lines.push("Watercraft: Jet ski / PWC");
+    if(state.cond) lines.push("Condition: "+COND[state.cond].label);
+    if(!custom) lines.push("Base estimate: $"+low+"–$"+high);
+    if(addPicked.length){
+      lines.push("Add-ons: "+addPicked.map(a=>a.label+" ("+priceLabel(a)+")").join(", "));
+      lines.push("Estimated total: $"+(low+addSum)+"–$"+(high+addSum)+(softTotal?"+":""));
+    } else if(custom){
+      lines.push("Estimate shown: custom quote");
+    }
+    if(state.when) lines.push("Preferred timing: "+state.when);
+    $("#estSend").setAttribute("href", "sms:"+tel+"?&body="+encodeURIComponent(lines.join("\n")));
+  }
+})();
+</script>
+
+<!-- ============ SHOWROOM MOTION (GSAP) ============ -->
+<script>
+/* ===== FILM ENGINE: scroll wash. Plain JS, no library. =====
+   Each scene is a tall block with a pinned (sticky) stage. Scroll progress 0..1 through the
+   block drives: the wipe between two matching stills, the caption beats, and (car only) a
+   short push-in played as frames on a canvas. Reduced motion or no JS = the static stack. */
+(function(){
+  var film=document.querySelector(".film");
+  if(!film) return;
+
+  /* quick-quote panel: three picks -> a filled-in text */
+  (function(){
+    var send=document.getElementById("bookSend"), type=document.getElementById("bookType"),
+        svc=document.getElementById("bookSvc"), city=document.getElementById("bookCity");
+    if(!send||!type||!svc||!city||typeof CONFIG==="undefined") return;
+    var tel="+1"+CONFIG.phone.replace(/[^\d]/g,"").replace(/^1/,"");
+    var pick={type:"",svc:""};
+    function group(t){return t==="Boat"?"boat":t==="RV / Camper"?"rv":t?"road":"";}
+    function render(){
+      var g=group(pick.type);
+      svc.querySelectorAll(".chip").forEach(function(c){
+        var f=c.getAttribute("data-for"), show=!f||!g||f===g;
+        c.hidden=!show;
+        if(!show&&c.classList.contains("active")){c.classList.remove("active");pick.svc="";}
+      });
+      var parts=["Hi "+CONFIG.businessName+", I'd like a quote."];
+      if(pick.type) parts.push("Vehicle: "+pick.type);
+      if(pick.svc) parts.push("Service: "+pick.svc);
+      if(city.value) parts.push("City: "+city.value);
+      send.setAttribute("href","sms:"+tel+"?&body="+encodeURIComponent(parts.join("\n")));
+    }
+    function wire(box,key){
+      box.addEventListener("click",function(e){
+        var c=e.target.closest(".chip"); if(!c) return;
+        var on=!c.classList.contains("active");
+        box.querySelectorAll(".chip").forEach(function(x){x.classList.remove("active");x.setAttribute("aria-pressed","false");});
+        if(on){c.classList.add("active");c.setAttribute("aria-pressed","true");}
+        pick[key]=on?c.getAttribute("data-v"):"";
+        render();
+      });
+    }
+    wire(type,"type"); wire(svc,"svc"); city.addEventListener("change",render); render();
+  })();
+
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if(!(window.CSS&&CSS.supports&&(CSS.supports("mask-image","linear-gradient(#000,#000)")||CSS.supports("-webkit-mask-image","linear-gradient(#000,#000)")))) return;
+  document.documentElement.classList.add("film-on");
+
+  var tall=matchMedia("(max-aspect-ratio: 6/5)");
+  function clamp(v){return v<0?0:v>1?1:v;}
+  function seg(p,a,b){return clamp((p-a)/(b-a));}
+  function ease(t){return t*t*(3-2*t);}
+
+  /* beat windows: [fade-in start, fade-in end, fade-out start, fade-out end] in scene progress */
+  var PLAN={
+    car:{wipe:[.10,.42],push:[.55,.85],close:[.85,.90],
+         beats:[[-1,-1,.035,.10],[.36,.43,.50,.55],[.86,.93,2,2]]},
+    boat:{wipe:[.10,.40],close:[.52,.60],wipe2:[.64,.88],
+          beats:[[-1,-1,.05,.11],[.34,.41,.47,.52],[.80,.88,2,2]]}
+  };
+
+  /* tall screens put the words under the picture, so a caption stays up through each wipe */
+  var PLAN_TALL={
+    car:{beats:[[-1,-1,.16,.22],[.22,.28,.50,.55],[.60,.66,2,2]]},
+    boat:{beats:[[-1,-1,.16,.22],[.22,.28,.52,.57],[.60,.66,2,2]]}
+  };
+  var scenes=[].map.call(film.querySelectorAll(".film-scene"),function(el){
+    var pic=el.querySelector(".film-pic");
+    return {el:el,key:el.getAttribute("data-scene"),plan:PLAN[el.getAttribute("data-scene")],stage:el.querySelector(".film-stage"),pic:pic,
+      wipe:pic.querySelector('[data-film="wipe"]'),wipe2:pic.querySelector('[data-film="wipe2"]'),
+      close:pic.querySelector('[data-film="close"]'),line:pic.querySelector(".film-line"),
+      canvas:pic.querySelector(".film-canvas"),beats:el.querySelectorAll(".film-beat"),
+      veil:el.querySelector("[data-veil]"),hint:el.querySelector(".film-hint"),last:-1};
+  });
+
+  /* ---- the push-in frames (car scene) ---- */
+  var car=scenes.filter(function(s){return s.canvas;})[0], F=null;
+  if(car){
+    F={n:tall.matches?31:41,dir:tall.matches?"images/film/m/":"images/film/d/",imgs:[],ready:[],drawn:-1,want:0,natW:0,natH:0,started:false};
+    var cvs=car.canvas, ctx=cvs.getContext("2d");
+    F.src=function(i){var n=String(i+1);return F.dir+"p-"+(n.length<2?"0"+n:n)+".webp";};
+    F.draw=function(fi){
+      F.want=fi;
+      if(!F.ready[fi]){ /* nearest decoded frame stands in, so the film catches up instead of freezing */
+        var j=fi; while(j>=0&&!F.ready[j])j--;
+        if(j<0){j=fi+1; while(j<F.n&&!F.ready[j])j++;}
+        if(j<0||j>=F.n) return false;
+        fi=j;
+      }
+      if(fi===F.drawn) return true;
+      F.drawn=fi;
+      var im=F.imgs[fi],cw=cvs.width,ch=cvs.height,iw=im.naturalWidth,ih=im.naturalHeight,
+          s=Math.max(cw/iw,ch/ih),dw=iw*s,dh=ih*s;
+      ctx.drawImage(im,(cw-dw)/2,(ch-dh)/2,dw,dh);
+      return true;
+    };
+    var lw=0,lh=0,lk=0;
+    F.fit=function(){
+      var w=car.pic.clientWidth,h=car.pic.clientHeight,k=Math.min(window.devicePixelRatio||1,2);
+      if(F.natW) k=Math.min(k,Math.max(F.natW/w,F.natH/h)); /* never allocate more canvas than the frames can fill */
+      if(w===lw&&h===lh&&k===lk) return;
+      lw=w;lh=h;lk=k;
+      cvs.width=Math.max(1,Math.round(w*k)); cvs.height=Math.max(1,Math.round(h*k));
+      F.drawn=-1; F.draw(F.want);
+    };
+    F.load=function(){
+      if(F.started) return; F.started=true;
+      var next=0;
+      function pump(){
+        if(next>=F.n) return;
+        var i=next++, im=new Image();
+        im.decoding="async";
+        im.onload=function(){
+          pump();
+          var done=false, fin=function(){
+            if(done) return; done=true; F.ready[i]=true;
+            if(!F.natW){F.natW=im.naturalWidth;F.natH=im.naturalHeight;F.fit();}
+            if(F.drawn!==F.want){F.draw(F.want);}
+          };
+          if(im.decode){im.decode().then(fin,fin);setTimeout(fin,2000);} else fin();
+        };
+        im.onerror=pump;
+        im.src=F.src(i); F.imgs[i]=im;
+      }
+      for(var c=0;c<4;c++) pump();
+    };
+    /* frames are fetched after the page has settled, or the moment the visitor starts down the film.
+       Data-saver visitors skip them: the clean still simply cross-fades to the close-up. */
+    if(navigator.connection&&navigator.connection.saveData){ F.load=function(){}; }
+    else if(document.readyState==="complete") setTimeout(F.load,600);
+    else addEventListener("load",function(){setTimeout(F.load,600);},{once:true});
+  }
+
+  function setWipe(el,t){ if(el) el.style.setProperty("--w",(-3+106*t).toFixed(2)); }
+
+  function update(){
+    ticking=false;
+    var vh=window.innerHeight, isTall=tall.matches;
+    for(var k=0;k<scenes.length;k++){
+      var s=scenes[k], r=s.el.getBoundingClientRect();
+      if(r.bottom<-vh||r.top>vh*2) continue;              /* far off screen: leave it be */
+      var top=parseFloat(getComputedStyle(s.stage).top)||0,
+          span=s.el.offsetHeight-s.stage.offsetHeight,
+          p=span>0?clamp((top-r.top)/span):0, P=s.plan;
+      if(Math.abs(p-s.last)<.0004) continue;
+      s.last=p;
+      if(p>.02&&F) F.load();
+
+      var w1=seg(p,P.wipe[0],P.wipe[1]), w2=P.wipe2?seg(p,P.wipe2[0],P.wipe2[1]):0;
+      setWipe(s.wipe,w1); setWipe(s.wipe2,w2);
+
+      /* the light line rides the edge of whichever wipe is moving */
+      var live=(w1>0&&w1<1)?w1:(w2>0&&w2<1)?w2:-1;
+      if(live<0){s.line.style.opacity=0;}
+      else{
+        s.line.style.opacity=Math.min(1,live/.06,(1-live)/.06);
+        s.line.style.transform="translate3d("+((-3+106*live)/100*s.pic.clientWidth).toFixed(1)+"px,0,0)";
+      }
+
+      if(s.close){
+        var c=seg(p,P.close[0],P.close[1]);
+        s.close.style.opacity=c;
+        if(s.wipe2) s.wipe2.style.opacity=c;
+      }
+      if(s.canvas&&F){
+        /* the frames fade in over the clean still just before the push starts, so the hand-off has no jump */
+        var f=seg(p,P.push[0],P.push[1]), near=p>=P.push[0]-.05, ok=near&&F.draw(Math.round(f*(F.n-1)));
+        s.canvas.style.opacity=ok?seg(p,P.push[0]-.04,P.push[0]-.005):0;
+      }
+
+      for(var b=0;b<s.beats.length;b++){
+        var W=(isTall?PLAN_TALL[s.key]:P).beats[b], el=s.beats[b];
+        var a=(W[0]<0?1:ease(seg(p,W[0],W[1])))*(1-ease(seg(p,W[2],W[3])));
+        var y=(W[0]<0?0:(1-seg(p,W[0],W[1]))*24)-seg(p,W[2],W[3])*20;
+        el.style.opacity=a.toFixed(3);
+        el.style.transform="translate3d(0,"+y.toFixed(1)+"px,0)";
+        el.classList.toggle("is-live",a>.6);
+        el.style.visibility=a<.02?"hidden":""; /* faded-out captions leave the tab order with their links */
+        if(b===0&&s.veil) s.veil.style.opacity=a.toFixed(3);
+        if(b===0&&s.hint) s.hint.style.opacity=(a*.85).toFixed(3);
+      }
+    }
+  }
+  var ticking=false;
+  function ask(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
+  addEventListener("scroll",ask,{passive:true});
+  addEventListener("resize",function(){ scenes.forEach(function(s){s.last=-1;}); if(F) F.fit(); ask(); });
+  if(F) F.fit();
+  update();
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  /* progress bar + header lift — plain JS, works even if the CDN is unreachable */
+  var bar=document.createElement("div");bar.className="progress";bar.innerHTML="<b></b>";
+  document.body.appendChild(bar);
+  var fill=bar.firstChild, header=document.querySelector("header.bar");
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    fill.style.transform="scaleX("+(max>0?(h.scrollTop/max):0)+")";
+    if(header) header.classList.toggle("scrolled", h.scrollTop>8);
+  }
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* stop the knob pulse (and the auto-demo) the moment the user grabs the slider */
+  var ba=document.getElementById("ba");
+  if(ba) ba.addEventListener("pointerdown", function(){ ba.classList.add("touched"); }, {once:true});
+
+  if(!(window.gsap && window.ScrollTrigger)) return; /* graceful fallback: IO reveals still run */
+  gsap.registerPlugin(ScrollTrigger);
+
+  var mm = gsap.matchMedia();
+
+  /* ---- everything animated (any screen), unless the user prefers reduced motion ---- */
+  mm.add("(prefers-reduced-motion: no-preference)", function(){
+    var isMobile = matchMedia("(max-width: 919px)").matches;
+    var D = isMobile ? .65 : 1;   /* shorter travel on phones = lighter feel */
+
+    /* before/after auto-demo: one cinematic wipe when it first scrolls into view */
+    var baRange=document.getElementById("baRange");
+    if(ba && baRange){
+      var demo={v:50};
+      function apply(){
+        if(ba.classList.contains("touched")) return; /* user took over — hands off */
+        baRange.value=demo.v;
+        baRange.dispatchEvent(new Event("input",{bubbles:true}));
+      }
+      ScrollTrigger.create({trigger:ba,start:"top 75%",once:true,onEnter:function(){
+        if(ba.classList.contains("touched")) return;
+        gsap.timeline({delay:.35})
+          .to(demo,{v:90,duration:1.1,ease:"power2.inOut",onUpdate:apply})
+          .to(demo,{v:16,duration:1.2,ease:"power2.inOut",onUpdate:apply})
+          .to(demo,{v:50,duration:.9,ease:"power2.inOut",onUpdate:apply});
+      }});
+    }
+
+    /* trust-strip counters count up (5.0, 100%, 8+, 1hr) */
+    document.querySelectorAll(".strip-cell .n").forEach(function(el){
+      var m=el.textContent.match(/^(\d+)(\D*)$/); if(!m) return; /* "5.0" stays still */
+      var end=+m[1], suf=m[2], o={v:0};
+      ScrollTrigger.create({trigger:el,start:"top 88%",once:true,onEnter:function(){
+        gsap.to(o,{v:end,duration:1.3,ease:"power1.out",onUpdate:function(){
+          el.textContent=Math.round(o.v)+suf;
+        }});
+      }});
+    });
+
+    /* estimate price pops when it updates */
+    var er=document.getElementById("estRange");
+    if(er && window.MutationObserver){
+      new MutationObserver(function(){
+        gsap.fromTo(er,{scale:.9},{scale:1,duration:.5,ease:"back.out(2.2)"});
+      }).observe(er,{childList:true});
+    }
+
+    /* pricing rows settle in one after another */
+    var rows=document.querySelectorAll(".ptable tbody tr");
+    if(rows.length){
+      gsap.from(rows,{opacity:0,y:12,duration:.5,stagger:.07,ease:"power2.out",
+        scrollTrigger:{trigger:".ptable",start:"top 82%",once:true}});
+    }
+
+    /* service-area tags drop in like map pins */
+    gsap.from(".area-tags span",{opacity:0,y:10,scale:.92,duration:.45,stagger:.045,ease:"back.out(1.8)",
+      scrollTrigger:{trigger:".area-tags",start:"top 85%",once:true}});
+
+    /* how-it-works numbers rise a beat behind their cards */
+    gsap.from(".steps .num",{yPercent:40,opacity:0,duration:.6,stagger:.12,ease:"power3.out",
+      scrollTrigger:{trigger:".steps",start:"top 80%",once:true}});
+
+  });
+
+  /* ---- desktop-only cinematics (parallax scrub) ---- */
+  mm.add("(min-width: 920px) and (prefers-reduced-motion: no-preference)", function(){
+    /* gallery shots drift at alternating speeds — showroom turntable feel */
+    document.querySelectorAll(".gal .shot").forEach(function(s,i){
+      gsap.fromTo(s,{y:i%2?36:0},{y:i%2?-18:18,ease:"none",
+        scrollTrigger:{trigger:".gal",start:"top bottom",end:"bottom top",scrub:true}});
+    });
+  });
+})();
+</script>
+<div class="draft-flag">Draft preview · not live</div>
+</body>
+</html>
