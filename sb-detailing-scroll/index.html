@@ -520,6 +520,23 @@
   .closer .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
   #pricing,#services,#quote{scroll-margin-top:71px}
 
+  /* phones: the size price table becomes stacked cards (no sideways scrolling, nothing cut off) */
+  @media(max-width:640px){
+    #pp-cars .ptable:not(.incl){min-width:0}
+    #pp-cars .ptable:not(.incl) thead{display:none}
+    #pp-cars .ptable:not(.incl) tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:16px 16px 18px;border-bottom:1px solid var(--sand-deep)}
+    #pp-cars .ptable:not(.incl) tbody tr:last-child{border-bottom:0}
+    #pp-cars .ptable:not(.incl) td{padding:0;border:0;white-space:normal}
+    #pp-cars .ptable:not(.incl) td:first-child,#pp-cars .ptable:not(.incl) td[colspan]{grid-column:1/-1}
+    #pp-cars .ptable:not(.incl) td.price:not([colspan]){font-size:1.15rem}
+    #pp-cars .ptable:not(.incl) td.price:not([colspan])::before{display:block;font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:.74rem;color:var(--text-dim);margin-bottom:1px}
+    #pp-cars .ptable:not(.incl) td:nth-child(2)::before{content:"Car / sedan"}
+    #pp-cars .ptable:not(.incl) td:nth-child(3)::before{content:"Small SUV / crossover"}
+    #pp-cars .ptable:not(.incl) td:nth-child(4)::before{content:"Truck / large SUV"}
+    #pp-cars .ptable:not(.incl) td:nth-child(5)::before{content:"XL / 3-row / work truck"}
+  }
+  .pmore .incl-h{display:none} /* the tap-to-open row already says it */
+
   /* ===== SHOWROOM MOTION LAYER ===== */
   /* scroll progress bar */
   .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;pointer-events:none}
