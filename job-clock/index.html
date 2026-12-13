@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Job Clock">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#05080F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>SB Job Clock</title>
+<!-- SB Job Clock, phone copy. Saves on the phone itself; loads nothing from other sites and sends nothing anywhere. -->
+<style>
+/* Layout: one narrow column built around a boat-style hour meter. The meter is the only loud element; everything under it is quiet rows. */
+:root{
+  --bg:#05080F; --surface:#0E141F; --raise:#141C2A; --line:#223049; --fg:#F4F7FB; --muted:#96A3B5;
+  --accent:#5B9BFF; --btn:#1F6BFF; --on-btn:#FFFFFF;
+  --good:#4CC892; --warn:#F0B454; --danger:#FF8576; --scrim:rgba(2,4,10,.72);
+  /* The meter keeps one look in both themes: it is an instrument face. */
+  --meter-case:#02040A; --meter-rim:#2A3852; --meter-drum:#121A28; --meter-shade:#04060B; --meter-digit:#F4F7FB;
+  --meter-hi:#E6EBF2; --meter-hi-shade:#98A4B3; --meter-hi-digit:#05080F; --meter-label:#96A3B5;
+  --font-display:"Avenir Next",-apple-system,"Segoe UI",sans-serif;
+  --font-text:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#F4F7FB; --surface:#FFFFFF; --raise:#E9EEF5; --line:#CBD4E0; --fg:#05080F; --muted:#55627A;
+    --accent:#0B3DAE; --btn:#1257E0; --on-btn:#FFFFFF;
+    --good:#16794D; --warn:#8A5A00; --danger:#B93426; --scrim:rgba(5,8,15,.5);
+    color-scheme:light;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:400 1rem/1.45 var(--font-text);-webkit-text-size-adjust:100%}
+body.locked{overflow:hidden}
+/* the status bar sits over the page when opened from the home screen: keep a dark band under it in both themes */
+.status-band{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#05080F;z-index:40}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.app{max-width:540px;margin:0 auto;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(44px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:24px}
+.top{display:flex;flex-direction:column;gap:8px}
+.brand{font:800 1.25rem/1 var(--font-display);letter-spacing:-.01em}
+.brand b{color:var(--accent);font-weight:800}
+.note{font-size:.875rem;color:var(--warn)}
+.hint{font-size:.875rem;color:var(--fg);background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:10px 12px}
+
+/* clock */
+.clock{display:flex;flex-direction:column;gap:14px}
+.meter{display:flex;justify-content:center;align-items:center;gap:6px;padding:20px 12px 16px;background:var(--meter-case);border:1px solid var(--meter-rim);border-radius:16px;flex-wrap:wrap}
+.meter-row{display:flex;align-items:center;gap:6px}
+.drum{font:600 clamp(2.2rem,12.5vw,3.9rem)/1 var(--font-mono);font-variant-numeric:tabular-nums;padding:.2em .16em;border-radius:8px;min-width:1.4ch;text-align:center;color:var(--meter-digit);background:linear-gradient(180deg,var(--meter-shade) 0%,var(--meter-drum) 24%,var(--meter-drum) 76%,var(--meter-shade) 100%)}
+.drum.hi{color:var(--meter-hi-digit);background:linear-gradient(180deg,var(--meter-hi-shade) 0%,var(--meter-hi) 24%,var(--meter-hi) 76%,var(--meter-hi-shade) 100%)}
+.colon{font:600 clamp(1.6rem,8vw,2.6rem)/1 var(--font-mono);color:var(--meter-label)}
+.meter-cap{flex-basis:100%;text-align:center;font:600 .6875rem/1 var(--font-text);letter-spacing:.14em;text-transform:uppercase;color:var(--meter-label);padding-top:10px}
+.meter[data-state="paused"] .drum{opacity:.55}
+.clock-line{color:var(--muted);font-size:.9375rem;text-align:center;min-height:1.45em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 .9375rem/1 var(--font-text);min-height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg)}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.in{width:100%;min-width:0;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:1rem;-webkit-appearance:none;appearance:none}
+.in::placeholder{color:var(--muted)}
+textarea.in{min-height:76px;resize:vertical}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions .wide{grid-column:1/-1}
+.btn{font:700 1.1875rem/1 var(--font-text);min-height:58px;border-radius:12px;border:1px solid transparent;padding:0 18px}
+.btn-small{font:600 .9375rem/1 var(--font-text);min-height:44px;border-radius:10px;padding:0 14px;border:1px solid transparent;background:transparent}
+/* color rules come after the size rules so they win on small buttons too */
+.btn-primary{background:var(--btn);color:var(--on-btn)}
+.btn-stop{background:var(--fg);color:var(--bg)}
+.btn-ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn-danger{background:transparent;color:var(--danger);border-color:var(--line)}
+
+/* waiting + result */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.panel h2{font:600 .75rem/1.2 var(--font-text);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wait-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wait-row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--raise);text-align:left}
+.wait-row span:first-child{min-width:0;word-break:break-word;overflow-wrap:anywhere}
+.wait-go{font-weight:700;color:var(--accent);white-space:nowrap}
+.res-title{font:800 1.125rem/1.2 var(--font-display)}
+.res-rate{font:800 1.75rem/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.res-sub{color:var(--muted);font-size:.9375rem}
+.res-actions{display:flex;flex-wrap:wrap;gap:8px}
+
+/* month */
+.month{display:flex;flex-direction:column;gap:14px}
+.month-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.month-nav h2{font:800 1.25rem/1.1 var(--font-display);text-align:center;flex:1;min-width:0}
+.nav-btn{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:1.25rem;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0}
+.stat{background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.stat dt{font:600 .6875rem/1.2 var(--font-text);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stat dd{margin:0;font:800 1.5rem/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.hobbs{display:inline-flex;gap:2px;padding:4px;border-radius:7px;background:var(--meter-case);border:1px solid var(--meter-rim)}
+.hd{font:600 1.0625rem/1 var(--font-mono);padding:.22em .2em;border-radius:3px;color:var(--meter-digit);background:var(--meter-drum)}
+.hd.hi{color:var(--meter-hi-digit);background:var(--meter-hi)}
+.stats-note{font-size:.875rem;color:var(--muted)}
+.scroll-x{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9375rem}
+th,td{text-align:right;padding:8px 6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{border-top:0;font:600 .6875rem/1.2 var(--font-text);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.jobs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:13px 2px;color:inherit}
+.jobs li:first-child .job{border-top:0}
+.job-who{font-weight:600;word-break:break-word;overflow-wrap:anywhere}
+.job-amt{font:600 1rem/1.45 var(--font-mono);font-variant-numeric:tabular-nums;text-align:right}
+.job-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.875rem;color:var(--muted)}
+.pill{font:600 .75rem/1 var(--font-text);padding:5px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.pill.good{color:var(--good)} .pill.warn{color:var(--warn)} .pill.todo{color:var(--accent)}
+.empty{color:var(--muted);font-size:.9375rem;padding:10px 2px}
+.foot{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.875rem}
+.floor-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--fg);font-weight:600}
+.floor-row .in{width:92px;min-height:44px}
+.backup{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.backup-row{display:flex;flex-wrap:wrap;gap:8px}
+.bk-last{color:var(--fg);font-weight:600}
+.bk-last.late{color:var(--warn)}
+.backup h2{font:600 .75rem/1.2 var(--font-text);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* sheet */
+.sheet-wrap{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.sheet-wrap[hidden]{display:none}
+.sheet{background:var(--surface);width:100%;max-width:540px;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;border:1px solid var(--line);border-bottom:0;display:flex;flex-direction:column;gap:14px;padding-top:20px;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet h2{font:800 1.25rem/1.15 var(--font-display)}
+.lab{display:flex;flex-direction:column;gap:6px;font:600 .8125rem/1.2 var(--font-text);color:var(--muted);min-width:0}
+.lab small{font-weight:400}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sheet-err{color:var(--danger);font-size:.875rem}
+.sheet-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet-foot .wide{grid-column:1/-1}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:max-content;max-width:92vw;background:var(--fg);color:var(--bg);padding:12px 16px;border-radius:10px;font-weight:600;font-size:.9375rem}
+.copy-fallback{font-size:.9375rem}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="status-band" aria-hidden="true"></div>
+<div class="app">
+  <header class="top">
+    <h1 class="brand"><b>SB</b> Job Clock</h1>
+    <p class="hint" id="hint" hidden></p>
+    <p class="note" id="note" hidden></p>
+  </header>
+
+  <section class="clock" aria-label="Job timer">
+    <div class="meter" id="meter" data-state="loading" role="timer" aria-label="Time on this job">
+      <div class="meter-row">
+        <span class="drum" id="d-h">0</span><span class="colon" aria-hidden="true">:</span><span class="drum" id="d-m">00</span><span class="colon" aria-hidden="true">:</span><span class="drum hi" id="d-s">00</span>
+      </div>
+      <div class="meter-cap">Hours &middot; Min &middot; Sec</div>
+    </div>
+    <p class="clock-line" id="clock-line">Getting your jobs…</p>
+    <div class="chips" id="kinds" role="group" aria-label="Kind of job"></div>
+    <input class="in" id="run-who" type="text" autocomplete="off" maxlength="120" placeholder="Who or what (you can add it later)" aria-label="Who or what this job is">
+    <div class="actions" id="actions" data-state=""></div>
+  </section>
+
+  <section class="panel" id="waiting" hidden>
+    <h2>Stopped, not closed out yet</h2>
+    <ul class="wait-list" id="waiting-list"></ul>
+  </section>
+
+  <section class="panel" id="result" hidden aria-live="polite">
+    <p class="res-title" id="res-title"></p>
+    <p class="res-rate" id="res-rate"></p>
+    <p class="res-sub" id="res-sub"></p>
+    <div><span class="pill" id="res-floor" hidden></span></div>
+    <div class="res-actions">
+      <button class="btn-small btn-primary" id="res-copy" type="button">Copy for Stephen</button>
+      <button class="btn-small btn-ghost" id="res-done" type="button">Done</button>
+    </div>
+    <textarea class="in copy-fallback" id="copy-fallback" rows="3" readonly hidden aria-label="Text for Stephen"></textarea>
+  </section>
+
+  <section class="month" aria-label="Month">
+    <div class="month-nav">
+      <button class="nav-btn" id="m-prev" type="button" aria-label="Earlier month">&#8249;</button>
+      <h2 id="m-title"></h2>
+      <button class="nav-btn" id="m-next" type="button" aria-label="Later month">&#8250;</button>
+    </div>
+    <dl class="stats">
+      <div class="stat"><dt>Collected</dt><dd id="st-collected">—</dd></div>
+      <div class="stat"><dt>Jobs</dt><dd id="st-jobs">—</dd></div>
+      <div class="stat"><dt>Hours timed</dt><dd><span class="hobbs" id="hobbs" aria-label="0 hours"><span class="hd">0</span><span class="hd">0</span><span class="hd">0</span><span class="hd">0</span><span class="hd hi">0</span></span></dd></div>
+      <div class="stat"><dt>Per hour on the job</dt><dd id="st-rate">—</dd></div>
+    </dl>
+    <p class="stats-note" id="stats-note"></p>
+    <div class="scroll-x" id="bytype" hidden>
+      <table>
+        <thead><tr><th>Kind</th><th>Timed jobs</th><th>Hours</th><th>Per hour</th></tr></thead>
+        <tbody id="bytype-body"></tbody>
+      </table>
+    </div>
+    <ul class="jobs" id="jobs"><li class="empty">Jobs you time or add will show up here.</li></ul>
+    <button class="btn-small btn-ghost" id="add-past" type="button">Add a job you already did</button>
+  </section>
+
+  <footer class="foot">
+    <label class="floor-row" for="floor">My line: $<input class="in" id="floor" type="number" inputmode="decimal" min="1" step="1" value="40"> an hour, all in</label>
+    <p>A job gets a flag when its all-in rate (tip added, costs taken out, drive time counted) lands under that line.</p>
+    <p>Stephen still keeps the money log. After a job, tap Copy for Stephen and paste it to him.</p>
+    <div class="backup">
+      <h2>Your jobs live on this phone</h2>
+      <p>Nothing is sent anywhere. Now and then, copy a backup and paste it to yourself (Notes, or a text to Claude) so a lost phone doesn't lose your jobs.</p>
+      <p><b>Deleting the Job Clock icon erases the jobs in it.</b> Copy a backup first.</p>
+      <p class="bk-last" id="bk-last"></p>
+      <div class="backup-row">
+        <button class="btn-small btn-ghost" id="bk-copy" type="button">Copy a backup</button>
+        <button class="btn-small btn-ghost" id="bk-restore" type="button">Restore from a backup</button>
+      </div>
+      <textarea class="in copy-fallback" id="bk-text" rows="4" hidden aria-label="Backup text"></textarea>
+      <button class="btn-small btn-primary" id="bk-apply" type="button" hidden>Add the jobs from this backup</button>
+    </div>
+  </footer>
+</div>
+
+<div class="sheet-wrap" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <form class="sheet" id="sheet-form" novalidate>
+    <h2 id="sheet-title" tabindex="-1">Close out this job</h2>
+    <label class="lab" for="f-who">Who or what
+      <input class="in" id="f-who" type="text" autocomplete="off" maxlength="120" placeholder="Name, boat or vehicle">
+    </label>
+    <div class="lab">Kind
+      <div class="chips" id="f-kind" role="group" aria-label="Kind of job"></div>
+    </div>
+    <label class="lab" id="row-day" for="f-day">Day of the job
+      <input class="in" id="f-day" type="date">
+    </label>
+    <div class="pair">
+      <label class="lab" for="f-hours">Hours worked
+        <input class="in" id="f-hours" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+      </label>
+      <label class="lab" for="f-mins">Minutes
+        <input class="in" id="f-mins" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+      </label>
+    </div>
+    <div class="pair">
+      <label class="lab" for="f-amount">Collected ($) <small>(the price, tip not in it)</small>
+        <input class="in" id="f-amount" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+      </label>
+      <label class="lab" for="f-tip">Tip ($)
+        <input class="in" id="f-tip" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+      </label>
+    </div>
+    <div class="lab">Paid by
+      <div class="chips" id="f-pay" role="group" aria-label="How they paid"></div>
+    </div>
+    <div class="pair">
+      <label class="lab" for="f-drive">Drive, both ways <small>(minutes; 0 if none)</small>
+        <input class="in" id="f-drive" type="number" inputmode="numeric" min="0" step="1">
+      </label>
+      <label class="lab" for="f-costs">Gas and supplies <small>($)</small>
+        <input class="in" id="f-costs" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+      </label>
+    </div>
+    <label class="lab" for="f-note">Note
+      <textarea class="in" id="f-note" maxlength="600" placeholder="Anything worth remembering about this one"></textarea>
+    </label>
+    <p class="sheet-err" id="sheet-err" role="alert" hidden></p>
+    <div class="sheet-foot">
+      <button class="btn btn-primary wide" id="sheet-save" type="submit">Save</button>
+      <button class="btn-small btn-ghost" id="sheet-later" type="button">Finish later</button>
+      <button class="btn-small btn-ghost" id="sheet-resume" type="button">Not done, keep timing</button>
+      <button class="btn-small btn-danger wide" id="sheet-delete" type="button" hidden>Delete this job</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var KINDS = [["car", "Car"], ["boat", "Boat"], ["plan", "Plan visit"], ["studio", "Studio"], ["other", "Other"]];
+  var PAYS = ["Cash", "Apple Cash", "Venmo", "Zelle", "Cash App", "Square"];
+  var STATUSES = ["running", "paused", "stopped", "done"];
+  var S = { db: null, jobs: [], loaded: false, month: "", floor: 40, kind: "car", sheet: null, lastDone: null, lastMode: "", busy: false, starting: false, saving: false, problem: "" };
+  /* the note put on rows loaded from the job log; it stops being true once time is added */
+  var SEED_NOTE = /^From the job log\. No time was recorded for this one\.\s*(Drive time is from the log note\.)?\s*/;
+  var STORE_KEY = "sb-job-clock.v1";
+  var BK_KEY = "sb-job-clock.last-backup";
+
+  /* ---------- small helpers ---------- */
+  var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
+  var dayOf = function (ms) { var d = new Date(ms); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
+  var dateOfDay = function (day) { var p = day.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2], 12); };
+  var niceDay = function (day) { return dateOfDay(day).toLocaleDateString(undefined, { weekday: "short", month: "numeric", day: "numeric" }); };
+  var monthTitle = function (ym) { var p = ym.split("-").map(Number); return new Date(p[0], p[1] - 1, 1, 12).toLocaleDateString(undefined, { month: "long", year: "numeric" }); };
+  var shiftMonth = function (ym, by) { var p = ym.split("-").map(Number); var d = new Date(p[0], p[1] - 1 + by, 1, 12); return d.getFullYear() + "-" + pad2(d.getMonth() + 1); };
+  var money = function (n) { var v = Math.round(n * 100) / 100; var whole = Math.round(v) === v; return "$" + v.toLocaleString(undefined, { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }); };
+  var rate = function (n) { return "$" + Math.round(n).toLocaleString(); };
+  var kindLabel = function (k) { for (var i = 0; i < KINDS.length; i++) if (KINDS[i][0] === k) return KINDS[i][1]; return "Job"; };
+  var nameOf = function (j) { return j.who || (kindLabel(j.kind) + " job"); };
+  var clockTime = function (ms) { return new Date(ms).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }); };
+  var isNum = function (v) { return typeof v === "number" && isFinite(v); };
+  var each = function (list, fn) { for (var i = 0; i < list.length; i++) fn(list[i], i); };
+  var copyOf = function (v) { return JSON.parse(JSON.stringify(v)); };
+  function fmtDur(ms) { var mins = Math.round(ms / 60000); var h = Math.floor(mins / 60), m = mins % 60; return h ? (h + "h " + pad2(m) + "m") : (m + "m"); }
+  /* "" -> null, a number >= 0 -> that number, anything else -> NaN */
+  function num(v) { var s = String(v == null ? "" : v).trim(); if (!s) return null; var n = Number(s); return isFinite(n) && n >= 0 ? n : NaN; }
+
+  /* ---------- the phone's own store (stands in for Claude's database, same shape) ---------- */
+  function storageWorks() {
+    try { var k = STORE_KEY + ".test"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return true; } catch (e) { return false; }
+  }
+  /* a job read from storage or a backup: numbers stay numbers, anything odd becomes empty */
+  function cleanJob(src) {
+    if (!src || typeof src !== "object") return null;
+    if (STATUSES.indexOf(src.status) < 0) return null;
+    if (typeof src.day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(src.day)) return null;
+    var j = {};
+    j.status = src.status;
+    j.day = src.day;
+    j.startedAt = isNum(src.startedAt) ? src.startedAt : dateOfDay(src.day).getTime();
+    j.endedAt = isNum(src.endedAt) ? src.endedAt : null;
+    each(["workedMs", "amount", "tip", "driveMin", "costs"], function (f) { j[f] = isNum(src[f]) && src[f] >= 0 ? src[f] : null; });
+    j.pauses = [];
+    if (Array.isArray(src.pauses)) each(src.pauses, function (p) { if (p && isNum(p.s)) j.pauses.push({ s: p.s, e: isNum(p.e) ? p.e : null }); });
+    j.kind = kindLabel(src.kind) !== "Job" ? src.kind : "other";
+    j.who = typeof src.who === "string" ? src.who.slice(0, 120) : "";
+    j.pay = typeof src.pay === "string" ? src.pay.slice(0, 40) : "";
+    j.note = typeof src.note === "string" ? src.note.slice(0, 600) : "";
+    j.source = typeof src.source === "string" ? src.source.slice(0, 20) : "manual";
+    return j;
+  }
+  function makeStore() {
+    var blank = function () { return { jobs: {}, settings: {} }; };
+    /* null means "there is something saved and it can't be read": then nothing is ever written over it */
+    function read() {
+      var raw;
+      try { raw = localStorage.getItem(STORE_KEY); } catch (e) { return null; }
+      if (!raw) return blank();
+      try {
+        var d = JSON.parse(raw);
+        if (!d || typeof d !== "object") return null;
+        return { jobs: d.jobs && typeof d.jobs === "object" ? d.jobs : {}, settings: d.settings && typeof d.settings === "object" ? d.settings : {} };
+      } catch (e) { return null; }
+    }
+    var data = read();
+    var subs = [];
+    function emit() { each(subs, function (f) { f(); }); }
+    function commit(next) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(next)); }
+      catch (e) {
+        var err = new Error("save failed");
+        err.code = (e && (e.name === "QuotaExceededError" || e.code === 22)) ? "quota_exceeded" : "storage";
+        throw err;
+      }
+      data = next; emit();
+    }
+    /* every write starts from what is saved right now, so a stale copy in another tab can't write over newer jobs */
+    function fresh() {
+      var d = read();
+      if (!d) { var e = new Error("unreadable"); e.code = "storage"; throw e; }
+      data = d; return copyOf(d);
+    }
+    function bucket(d, col) { return col === "jobs" ? d.jobs : d.settings; }
+    function docRef(col, id) {
+      return {
+        id: id,
+        set: function (body) { return new Promise(function (ok) { var n = fresh(); bucket(n, col)[id] = copyOf(body); commit(n); ok(); }); },
+        update: function (patch) {
+          return new Promise(function (ok, fail) {
+            var n = fresh(), b = bucket(n, col);
+            if (!b[id]) { var e = new Error("missing"); e.code = "invalid_argument"; fail(e); return; }
+            var p = copyOf(patch); for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) b[id][k] = p[k];
+            commit(n); ok();
+          });
+        },
+        "delete": function () { return new Promise(function (ok) { var n = fresh(); delete bucket(n, col)[id]; commit(n); ok(); }); }
+      };
+    }
+    var newId = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); };
+    /* another tab of this page saved: take its copy */
+    window.addEventListener("storage", function (ev) { if (ev.key === STORE_KEY) { var d = read(); if (d) { data = d; emit(); } } });
+    return {
+      ok: data !== null,
+      collection: function (col) { return { doc: function (id) { return docRef(col, id || newId()); } }; },
+      doc: function (path) { var p = path.split("/"); return docRef(p[0], p[1]); },
+      jobs: function () {
+        var out = [];
+        for (var id in data.jobs) if (Object.prototype.hasOwnProperty.call(data.jobs, id)) { var j = cleanJob(data.jobs[id]); if (j) { j.id = id; out.push(j); } }
+        return out;
+      },
+      floor: function () { var f = Number(data.settings.main && data.settings.main.floor); return f > 0 ? f : null; },
+      subscribe: function (f) { subs.push(f); },
+      dump: function () { return copyOf(data); },
+      /* adds jobs from a backup; a job already on the phone is kept as it is */
+      /* a job that was on the clock when the backup was made comes back stopped at that moment, to be closed out */
+      merge: function (list, floor, savedAt) {
+        var n = fresh(), added = 0, skipped = 0;
+        each(list, function (src) {
+          var id = src && typeof src.id === "string" ? src.id.slice(0, 64) : "";
+          var j = cleanJob(src);
+          if (!id || !j || /^(__proto__|constructor|prototype)$/.test(id) || Object.prototype.hasOwnProperty.call(n.jobs, id)) { skipped++; return; }
+          if (j.status === "running" || j.status === "paused") {
+            var open = null; each(j.pauses, function (p) { if (p.e == null) open = p; });
+            var end = open ? open.s : (savedAt > j.startedAt ? savedAt : j.startedAt);
+            j.status = "stopped"; j.endedAt = end; j.pauses = closedPauses(j, end); j.workedMs = elapsed(j, end);
+          }
+          n.jobs[id] = j; added++;
+        });
+        if (floor > 0 && !(n.settings.main && n.settings.main.floor)) n.settings.main = { floor: floor };
+        commit(n);
+        return { added: added, skipped: skipped };
+      }
+    };
+  }
+
+  /* ---------- time and money math ---------- */
+  var closedPauses = function (j, at) { return (j.pauses || []).map(function (p) { return { s: p.s, e: p.e == null ? at : p.e }; }); };
+  var pausedTotal = function (j, at) { return closedPauses(j, at).reduce(function (t, p) { return t + Math.max(0, p.e - p.s); }, 0); };
+  function elapsed(j, now) { var end = j.endedAt == null ? now : j.endedAt; return Math.max(0, end - j.startedAt - pausedTotal(j, end)); }
+  var worked = function (j) { return isNum(j.workedMs) ? j.workedMs : null; };
+  var onJobRate = function (j) { return (isNum(j.amount) && worked(j) > 0) ? j.amount / (worked(j) / 3600000) : null; };
+  function allInRate(j) {
+    if (!isNum(j.amount) || !(worked(j) > 0)) return null;
+    var hrs = worked(j) / 3600000 + (j.driveMin || 0) / 60;
+    return (j.amount + (j.tip || 0) - (j.costs || 0)) / hrs;
+  }
+  var current = function () { for (var i = 0; i < S.jobs.length; i++) if (S.jobs[i].status === "running" || S.jobs[i].status === "paused") return S.jobs[i]; return null; };
+  var waiting = function () { return S.jobs.filter(function (j) { return j.status === "stopped"; }); };
+  var findJob = function (id) { for (var i = 0; i < S.jobs.length; i++) if (S.jobs[i].id === id) return S.jobs[i]; return null; };
+
+  function stephenLine(j, mode) {
+    /* a job Stephen already has (loaded from his log, or edited here later) is an update, not a new job */
+    var update = mode === "edit" || j.source === "log";
+    var out = [(update ? "Update a job you already have, don't log it twice: " : "Log this job: ") + niceDay(j.day) + ", " + nameOf(j) + " (" + kindLabel(j.kind).toLowerCase() + ")."];
+    if (isNum(j.amount)) out.push("Collected " + money(j.amount) + (j.tip ? " plus a " + money(j.tip) + " tip" : "") + (j.pay ? ", paid by " + j.pay : "") + ".");
+    if (worked(j) > 0) out.push("Time on the job " + fmtDur(worked(j)) + (j.driveMin ? ", plus " + j.driveMin + " min of driving" : "") + ".");
+    if (j.costs) out.push("Gas and supplies " + money(j.costs) + ".");
+    var note = String(j.note || "").replace(SEED_NOTE, "").trim();
+    if (note) out.push(note);
+    return out.join(" ");
+  }
+
+  /* ---------- writes: one at a time ---------- */
+  var chain = Promise.resolve(true);
+  /* resolves true when the write landed, false when it did not (after telling him) */
+  function write(fn) {
+    chain = chain.then(function () { return fn(); }).then(function () { return true; }, function (e) {
+      var code = e && e.code;
+      toast(code === "quota_exceeded" ? "The phone's storage for this page is full, so that didn't save. Copy a backup, then tell Claude."
+        : code === "invalid_argument" ? "That didn't save. The job may have been removed."
+        : "That didn't save. Close the app, open it again and retry.");
+      return false;
+    });
+    return chain;
+  }
+  var ref = function (id) { return S.db.doc("jobs/" + id); };
+  function guard() { if (S.busy || !S.db) return false; S.busy = true; setTimeout(function () { S.busy = false; }, 1200); return true; }
+
+  var toastT = 0;
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 4500); }
+
+  /* ---------- clock actions ---------- */
+  function startJob() {
+    if (current() || S.starting || !guard()) return;
+    var now = Date.now();
+    var r = S.db.collection("jobs").doc();
+    var body = { status: "running", startedAt: now, endedAt: null, pauses: [], kind: S.kind, who: $("run-who").value.trim(), amount: null, tip: null, pay: "", driveMin: null, costs: null, note: "", source: "clock", day: dayOf(now), workedMs: null };
+    S.starting = true;
+    write(function () { return r.set(body); }).then(function () { S.starting = false; });
+  }
+  function pauseJob() {
+    var j = current(); if (!j || j.status !== "running" || !guard()) return;
+    var pauses = closedPauses(j, Date.now()).concat([{ s: Date.now(), e: null }]);
+    write(function () { return ref(j.id).update({ status: "paused", pauses: pauses }); });
+  }
+  function resumeJob() {
+    var j = current(); if (!j || j.status !== "paused" || !guard()) return;
+    var pauses = closedPauses(j, Date.now());
+    write(function () { return ref(j.id).update({ status: "running", pauses: pauses }); });
+  }
+  function stopJob() {
+    var j = current(); if (!j || !guard()) return;
+    var now = Date.now();
+    var pauses = closedPauses(j, now);
+    var workedMs = Math.max(0, now - j.startedAt - pauses.reduce(function (t, p) { return t + Math.max(0, p.e - p.s); }, 0));
+    /* take the name from the box itself: a name typed just before Stop may not be saved yet */
+    var patch = { status: "stopped", endedAt: now, pauses: pauses, workedMs: workedMs, who: $("run-who").value.trim() };
+    write(function () { return ref(j.id).update(patch); });
+    var held = copyOf(j); for (var k in patch) held[k] = patch[k];
+    openSheet(held, "closeout");
+  }
+  /* j is the job as the sheet holds it */
+  function resumeStopped(j) {
+    if (!j || !j.id || !S.db) return;
+    if (S.jobs.some(function (x) { return x.id !== j.id && (x.status === "running" || x.status === "paused"); })) { toast("Another job is on the clock. Stop that one first."); return; }
+    var now = Date.now(), end = j.endedAt == null ? now : j.endedAt;
+    var pauses = closedPauses(j, end).concat([{ s: end, e: now }]);
+    write(function () { return ref(j.id).update({ status: "running", endedAt: null, pauses: pauses, workedMs: null }); });
+  }
+
+  /* ---------- rendering ---------- */
+  function setText(el, v) { if (el.textContent !== v) el.textContent = v; }
+  function setMeter(ms) {
+    var total = Math.floor(ms / 1000);
+    setText($("d-h"), String(Math.floor(total / 3600)));
+    setText($("d-m"), pad2(Math.floor(total / 60) % 60));
+    setText($("d-s"), pad2(total % 60));
+  }
+  var BTN = {
+    idle: '<button class="btn btn-primary wide" data-act="start" type="button">Start the clock</button>',
+    running: '<button class="btn btn-ghost" data-act="pause" type="button">Pause</button><button class="btn btn-stop" data-act="stop" type="button">Stop</button>',
+    paused: '<button class="btn btn-primary" data-act="resume" type="button">Resume</button><button class="btn btn-stop" data-act="stop" type="button">Stop</button>',
+    wait: '<button class="btn btn-primary wide" type="button" disabled>Start the clock</button>'
+  };
+  function renderClock() {
+    var j = current();
+    var state = !S.loaded ? "loading" : !S.db ? "off" : j ? j.status : "idle";
+    setMeter(j ? elapsed(j, Date.now()) : 0);
+    $("meter").setAttribute("data-state", state);
+    var acts = $("actions");
+    if (acts.getAttribute("data-state") !== state) {
+      acts.setAttribute("data-state", state);
+      acts.innerHTML = BTN[state] || BTN.wait;
+      if (state === "idle") $("run-who").value = "";
+    }
+    setText($("clock-line"),
+      state === "loading" ? "Getting your jobs…"
+      : state === "off" ? "The clock can't save on this phone right now."
+      : state === "running" ? "On the clock since " + clockTime(j.startedAt) + "."
+      : state === "paused" ? "Paused. Tap resume when you're back on it."
+      : "Tap start when you pull up.");
+    var k = j ? (j.kind || "other") : S.kind;
+    each($("kinds").children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-val") === k)); });
+    var who = $("run-who");
+    if (j && document.activeElement !== who && who.value !== (j.who || "")) who.value = j.who || "";
+  }
+  function renderWaiting() {
+    var list = waiting(); $("waiting").hidden = !list.length;
+    var ul = $("waiting-list"); ul.textContent = "";
+    each(list, function (j) {
+      var li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.className = "wait-row"; b.setAttribute("data-id", j.id);
+      var a = document.createElement("span"); a.textContent = nameOf(j) + " · " + fmtDur(worked(j) == null ? elapsed(j, Date.now()) : worked(j));
+      var c = document.createElement("span"); c.className = "wait-go"; c.textContent = "Close out";
+      b.appendChild(a); b.appendChild(c); li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  function floorPill(el, j) {
+    var a = allInRate(j);
+    if (a == null) { el.hidden = true; return; }
+    /* the line is an all-in figure, so it can't be judged until drive time is entered (0 counts) */
+    if (j.driveMin == null) { el.hidden = false; el.className = "pill todo"; el.textContent = "Add drive time to check your " + rate(S.floor) + " line"; return; }
+    var ok = a >= S.floor;
+    el.hidden = false; el.className = "pill " + (ok ? "good" : "warn");
+    el.textContent = ok ? "At or above your " + rate(S.floor) + " line" : "Under your " + rate(S.floor) + " line";
+  }
+  function renderResult() {
+    var j = S.lastDone ? findJob(S.lastDone) : null;
+    if (j && j.status !== "done") j = null;
+    $("result").hidden = !j; if (!j) return;
+    setText($("res-title"), nameOf(j) + " is saved");
+    var r = onJobRate(j), a = allInRate(j);
+    setText($("res-rate"), r == null ? "No hourly figure yet" : rate(r) + " an hour on the job");
+    var bits = [];
+    if (worked(j) > 0) bits.push(fmtDur(worked(j)) + " worked"); else bits.push("no time entered");
+    if (isNum(j.amount)) bits.push(money(j.amount) + " collected"); else bits.push("no amount entered");
+    if (a != null && j.driveMin != null) bits.push(rate(a) + " an hour all in");
+    else if (a != null) bits.push("drive not counted yet");
+    setText($("res-sub"), bits.join(" · "));
+    floorPill($("res-floor"), j);
+  }
+  function setHobbs(hours) {
+    var tenths = Math.round(hours * 10), whole = Math.floor(tenths / 10);
+    var w = String(whole); while (w.length < 4) w = "0" + w;
+    var digits = (w.slice(-4) + String(tenths % 10)).split("");
+    var cells = $("hobbs").children;
+    for (var i = 0; i < cells.length; i++) setText(cells[i], digits[i]);
+    $("hobbs").setAttribute("aria-label", (tenths / 10) + " hours");
+  }
+  var sum = function (list, fn) { return list.reduce(function (t, j) { return t + fn(j); }, 0); };
+  function renderMonth() {
+    var ym = S.month;
+    setText($("m-title"), monthTitle(ym));
+    $("m-next").disabled = ym >= dayOf(Date.now()).slice(0, 7);
+    var rows = S.jobs.filter(function (j) { return (j.day || "").slice(0, 7) === ym; })
+      .sort(function (a, b) { return (b.day || "").localeCompare(a.day || "") || (b.startedAt || 0) - (a.startedAt || 0); });
+    var done = rows.filter(function (j) { return j.status === "done"; });
+    var collected = sum(done, function (j) { return isNum(j.amount) ? j.amount : 0; });
+    var tips = sum(done, function (j) { return j.tip || 0; });
+    var timed = done.filter(function (j) { return worked(j) > 0; });
+    var rated = timed.filter(function (j) { return isNum(j.amount); });
+    var rAmt = sum(rated, function (j) { return j.amount; }), rMs = sum(rated, function (j) { return worked(j); });
+    setText($("st-collected"), S.loaded ? money(collected) : "—");
+    setText($("st-jobs"), S.loaded ? String(done.length) : "—");
+    setHobbs(sum(timed, function (j) { return worked(j); }) / 3600000);
+    setText($("st-rate"), rMs > 0 ? rate(rAmt / (rMs / 3600000)) : "—");
+    var notes = [];
+    if (S.loaded && !done.length) notes.push("No finished jobs in this month.");
+    if (tips > 0) notes.push("Tips this month: " + money(tips) + ", kept out of Collected.");
+    if (done.length && rated.length < done.length) notes.push("The hourly figure covers " + rated.length + " of " + done.length + " jobs. Tap a job to add its time.");
+    setText($("stats-note"), notes.join(" "));
+
+    var body = $("bytype-body"); body.textContent = "";
+    each(KINDS, function (kl) {
+      var set = rated.filter(function (j) { return (j.kind || "other") === kl[0]; }); if (!set.length) return;
+      var ms = sum(set, function (j) { return worked(j); }), amt = sum(set, function (j) { return j.amount; });
+      var tr = document.createElement("tr");
+      each([kl[1], String(set.length), (Math.round(ms / 360000) / 10).toFixed(1), rate(amt / (ms / 3600000))], function (v) { var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+      body.appendChild(tr);
+    });
+    $("bytype").hidden = !body.children.length;
+
+    var ul = $("jobs"); ul.textContent = "";
+    if (!rows.length) { var li0 = document.createElement("li"); li0.className = "empty"; li0.textContent = S.loaded ? "Jobs you time or add will show up here." : "Getting your jobs…"; ul.appendChild(li0); return; }
+    each(rows, function (j) {
+      var li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.className = "job"; b.setAttribute("data-id", j.id);
+      var who = document.createElement("span"); who.className = "job-who"; who.textContent = nameOf(j);
+      var amt = document.createElement("span"); amt.className = "job-amt"; amt.textContent = isNum(j.amount) ? money(j.amount) : "";
+      var meta = document.createElement("span"); meta.className = "job-meta";
+      var add = function (text, cls) { var s = document.createElement("span"); if (cls) s.className = cls; s.textContent = text; meta.appendChild(s); };
+      add(niceDay(j.day)); add(kindLabel(j.kind));
+      if (j.status === "running" || j.status === "paused") add("On the clock", "pill todo");
+      else if (j.status === "stopped") add("Close out", "pill todo");
+      else if (worked(j) > 0) {
+        add(fmtDur(worked(j)));
+        var r = onJobRate(j), a = allInRate(j);
+        if (r != null) add(rate(r) + "/hr");
+        if (a != null && j.driveMin != null && a < S.floor) add("Under " + rate(S.floor) + " all in", "pill warn");
+      } else add("Add time", "pill todo");
+      b.appendChild(who); b.appendChild(amt); b.appendChild(meta); li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  function renderBackupAge() {
+    var el = $("bk-last"), at = 0;
+    try { at = Number(localStorage.getItem(BK_KEY)) || 0; } catch (e) { at = 0; }
+    var done = S.jobs.filter(function (j) { return j.status === "done"; }).length;
+    if (!done) { el.hidden = true; return; }
+    el.hidden = false;
+    var days = at ? Math.floor((Date.now() - at) / 86400000) : -1;
+    setText(el, days < 0 ? "Last backup: never" : days === 0 ? "Last backup: today" : "Last backup: " + days + (days === 1 ? " day" : " days") + " ago");
+    if (days < 0 || days >= 7) el.classList.add("late"); else el.classList.remove("late");
+  }
+  function renderAll() {
+    var n = $("note"); n.hidden = !S.problem; setText(n, S.problem);
+    renderClock(); renderWaiting(); renderResult(); renderMonth(); renderBackupAge();
+  }
+
+  /* ---------- the close-out / edit sheet ---------- */
+  function fillChips(boxId, items) {
+    var box = $(boxId); box.textContent = "";
+    each(items, function (it) { var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.setAttribute("data-val", it[0]); b.textContent = it[1]; b.setAttribute("aria-pressed", "false"); box.appendChild(b); });
+  }
+  function setChip(boxId, val) { each($(boxId).children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-val") === val)); }); }
+  function getChip(boxId) { var c = $(boxId).children; for (var i = 0; i < c.length; i++) if (c[i].getAttribute("aria-pressed") === "true") return c[i].getAttribute("data-val"); return ""; }
+  function chipOf(ev) { var t = ev.target; return t && t.closest ? t.closest(".chip") : null; }
+  var delArmed = false, lastFocus = null;
+  var NUM_FIELDS = ["f-hours", "f-mins", "f-amount", "f-tip", "f-drive", "f-costs"];
+  function focusQuiet(el) { try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) { /* fine */ } } }
+  function openSheet(j, mode) {
+    S.sheet = { id: j.id || null, mode: mode, job: j, newId: null };
+    lastFocus = document.activeElement;
+    setText($("sheet-title"), mode === "closeout" ? "Close out this job" : mode === "new" ? "Add a job you already did" : "Edit this job");
+    $("f-who").value = j.who || "";
+    setChip("f-kind", j.kind || S.kind);
+    $("f-day").value = j.day || dayOf(Date.now());
+    var w = worked(j), mins = w == null ? null : Math.round(w / 60000);
+    $("f-hours").value = mins == null ? "" : String(Math.floor(mins / 60));
+    $("f-mins").value = mins == null ? "" : String(mins % 60);
+    $("f-amount").value = isNum(j.amount) ? String(j.amount) : "";
+    $("f-tip").value = j.tip ? String(j.tip) : "";
+    setChip("f-pay", j.pay || "");
+    $("f-drive").value = j.driveMin == null ? "" : String(j.driveMin);
+    $("f-costs").value = j.costs ? String(j.costs) : "";
+    $("f-note").value = j.note || "";
+    $("row-day").hidden = mode === "closeout";
+    var otherRunning = S.jobs.some(function (x) { return x.id !== j.id && (x.status === "running" || x.status === "paused"); });
+    $("sheet-resume").hidden = !(mode === "closeout" && !otherRunning);
+    $("sheet-later").textContent = mode === "closeout" ? "Finish later" : "Cancel";
+    if ($("sheet-resume").hidden) $("sheet-later").classList.add("wide"); else $("sheet-later").classList.remove("wide");
+    $("sheet-delete").hidden = mode === "new"; delArmed = false; $("sheet-delete").textContent = "Delete this job";
+    $("sheet-err").hidden = true;
+    $("sheet").hidden = false; document.body.classList.add("locked");
+    $("sheet-form").scrollTop = 0;
+    focusQuiet($("sheet-title")); /* the title, not a field, so the keyboard doesn't jump up */
+  }
+  function closeSheet() {
+    S.sheet = null; $("sheet").hidden = true; document.body.classList.remove("locked");
+    if (lastFocus && document.contains(lastFocus) && lastFocus.focus) focusQuiet(lastFocus);
+    lastFocus = null;
+  }
+  function sheetErr(msg) { var e = $("sheet-err"); e.textContent = msg; e.hidden = false; }
+  function sheetBusy(on) {
+    S.saving = on;
+    each(["sheet-save", "sheet-later", "sheet-resume", "sheet-delete"], function (id) { $(id).disabled = on; });
+    $("sheet-save").textContent = on ? "Saving…" : "Save";
+  }
+  function saveSheet(ev) {
+    ev.preventDefault(); if (!S.sheet || !S.db || S.saving) return;
+    if (NUM_FIELDS.some(function (id) { return $(id).validity && $(id).validity.badInput; })) return sheetErr("One of the numbers isn't a plain number. Use something like 2 or 149.50.");
+    var h = num($("f-hours").value), m = num($("f-mins").value), amount = num($("f-amount").value), tip = num($("f-tip").value), drive = num($("f-drive").value), costs = num($("f-costs").value);
+    if ([h, m, amount, tip, drive, costs].some(function (v) { return v !== v; })) return sheetErr("Use plain numbers, like 2 or 149.50.");
+    var day = $("f-day").value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return sheetErr("Pick the day of the job.");
+    var workedMs = (h == null && m == null) ? null : Math.round(((h || 0) * 60 + (m || 0)) * 60000);
+    var note = $("f-note").value.trim();
+    if (workedMs > 0) note = note.replace(SEED_NOTE, "").trim(); /* "no time was recorded" is no longer true */
+    var body = { status: "done", who: $("f-who").value.trim(), kind: getChip("f-kind") || "other", day: day, workedMs: workedMs, amount: amount, tip: tip, pay: getChip("f-pay"), driveMin: drive, costs: costs, note: note };
+    var sheet = S.sheet;
+    var id = sheet.id, op;
+    if (id) {
+      /* closing out: also carry the stop itself, in case that write never landed */
+      if (sheet.mode === "closeout" && sheet.job) { body.endedAt = sheet.job.endedAt == null ? Date.now() : sheet.job.endedAt; body.pauses = closedPauses(sheet.job, body.endedAt); }
+      var target = id; op = function () { return ref(target).update(body); };
+    } else {
+      /* keep one id for this new job, so tapping Save again after a failure can't create it twice */
+      if (!sheet.newId) sheet.newId = S.db.collection("jobs").doc().id;
+      id = sheet.newId;
+      var full = { startedAt: dateOfDay(day).getTime(), endedAt: null, pauses: [], source: "manual" };
+      for (var k in body) full[k] = body[k];
+      var target2 = id; op = function () { return ref(target2).set(full); };
+    }
+    $("sheet-err").hidden = true; sheetBusy(true);
+    write(op).then(function (ok) {
+      sheetBusy(false);
+      if (!ok) return sheetErr("That didn't save, so nothing changed. Tap Save again.");
+      if (S.sheet !== sheet) return;
+      S.lastDone = id; S.lastMode = sheet.mode; S.month = day.slice(0, 7);
+      $("copy-fallback").hidden = true;
+      closeSheet(); renderAll(); window.scrollTo(0, 0);
+    });
+  }
+
+  /* ---------- copying text (Stephen line, backup) ---------- */
+  function copyText(text, btn, ta, label, fallbackLabel, onCopied) {
+    ta.value = text; ta.hidden = false; /* always show what was copied */
+    var fallback = function () { ta.removeAttribute("readonly"); ta.focus(); ta.select(); try { ta.setSelectionRange(0, text.length); } catch (e) { /* fine */ } btn.textContent = fallbackLabel; };
+    var done = function () { if (onCopied) onCopied(); btn.textContent = "Copied"; setTimeout(function () { btn.textContent = label; }, 2200); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+    } catch (e) { fallback(); }
+  }
+
+  /* ---------- events ---------- */
+  $("actions").addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest("[data-act]") : null; if (!b) return;
+    var act = b.getAttribute("data-act");
+    if (act === "start") startJob(); else if (act === "pause") pauseJob(); else if (act === "resume") resumeJob(); else if (act === "stop") stopJob();
+  });
+  $("kinds").addEventListener("click", function (ev) {
+    var b = chipOf(ev); if (!b) return;
+    var j = current(), val = b.getAttribute("data-val");
+    if (j) { if (S.db) write(function () { return ref(j.id).update({ kind: val }); }); }
+    else { S.kind = val; try { localStorage.setItem("sb-job-clock.kind", S.kind); } catch (e) { /* fine without it */ } renderClock(); }
+  });
+  $("run-who").addEventListener("change", function () { var j = current(); if (j && S.db) { var who = $("run-who").value.trim(); write(function () { return ref(j.id).update({ who: who }); }); } });
+  $("run-who").addEventListener("keydown", function (ev) { if (ev.key === "Enter") $("run-who").blur(); });
+  /* Enter or Go in a field must not save the sheet by accident */
+  $("sheet-form").addEventListener("keydown", function (ev) { if (ev.key === "Enter" && ev.target && ev.target.tagName === "INPUT") ev.preventDefault(); });
+  $("waiting-list").addEventListener("click", function (ev) { var b = ev.target.closest ? ev.target.closest("[data-id]") : null; var j = b && findJob(b.getAttribute("data-id")); if (j) openSheet(j, "closeout"); });
+  $("jobs").addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest("[data-id]") : null; var j = b && findJob(b.getAttribute("data-id")); if (!j) return;
+    if (j.status === "done") openSheet(j, "edit"); else if (j.status === "stopped") openSheet(j, "closeout"); else window.scrollTo(0, 0);
+  });
+  $("f-kind").addEventListener("click", function (ev) { var b = chipOf(ev); if (b) setChip("f-kind", b.getAttribute("data-val")); });
+  $("f-pay").addEventListener("click", function (ev) { var b = chipOf(ev); if (b) setChip("f-pay", b.getAttribute("aria-pressed") === "true" ? "" : b.getAttribute("data-val")); });
+  $("sheet-form").addEventListener("submit", saveSheet);
+  $("sheet-later").addEventListener("click", function () { if (!S.saving) closeSheet(); });
+  $("sheet-resume").addEventListener("click", function () { if (S.saving) return; var j = S.sheet && S.sheet.job; closeSheet(); resumeStopped(j); });
+  $("sheet-delete").addEventListener("click", function () {
+    if (!S.sheet || !S.sheet.id || !S.db || S.saving) return;
+    if (!delArmed) { delArmed = true; $("sheet-delete").textContent = "Tap again to delete it for good"; return; }
+    var id = S.sheet.id; write(function () { return ref(id)["delete"](); });
+    if (S.lastDone === id) S.lastDone = null; closeSheet();
+  });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && S.sheet && !S.saving) closeSheet(); });
+  $("res-done").addEventListener("click", function () { S.lastDone = null; $("copy-fallback").hidden = true; renderResult(); });
+  $("res-copy").addEventListener("click", function () {
+    var j = findJob(S.lastDone); if (!j) return;
+    copyText(stephenLine(j, S.lastMode), $("res-copy"), $("copy-fallback"), "Copy for Stephen", "Select the text below and copy");
+  });
+  $("m-prev").addEventListener("click", function () { S.month = shiftMonth(S.month, -1); renderMonth(); });
+  $("m-next").addEventListener("click", function () { S.month = shiftMonth(S.month, 1); renderMonth(); });
+  $("add-past").addEventListener("click", function () { if (!S.db) return toast("The clock can't save on this phone right now."); openSheet({ kind: S.kind, day: dayOf(Date.now()) }, "new"); });
+  $("floor").addEventListener("change", function () {
+    var v = num($("floor").value);
+    if (!v || v !== v) { $("floor").value = String(S.floor); return; }
+    S.floor = v; if (S.db) write(function () { return S.db.doc("settings/main").set({ floor: v }); }); renderAll();
+  });
+
+  /* backup and restore */
+  var bkMode = "";
+  $("bk-copy").addEventListener("click", function () {
+    if (!S.db) {
+      var raw = null; try { raw = localStorage.getItem(STORE_KEY); } catch (e) { raw = null; }
+      if (!raw) return toast("There's nothing saved to back up yet.");
+      bkMode = "copy"; $("bk-apply").hidden = true; $("bk-text").setAttribute("readonly", "");
+      return copyText(raw, $("bk-copy"), $("bk-text"), "Copy a backup", "Select all the text below and copy");
+    }
+    var d = S.db.dump(), jobs = [];
+    for (var id in d.jobs) if (Object.prototype.hasOwnProperty.call(d.jobs, id)) { var j = copyOf(d.jobs[id]); j.id = id; jobs.push(j); }
+    var text = JSON.stringify({ app: "sb-job-clock", v: 1, saved: new Date().toISOString(), floor: S.floor, jobs: jobs });
+    bkMode = "copy"; $("bk-apply").hidden = true; $("bk-text").setAttribute("readonly", "");
+    copyText(text, $("bk-copy"), $("bk-text"), "Copy a backup", "Select all the text below and copy", function () {
+      try { localStorage.setItem(BK_KEY, String(Date.now())); } catch (e) { /* fine */ }
+      renderBackupAge();
+    });
+  });
+  $("bk-restore").addEventListener("click", function () {
+    if (!S.db) return toast("The clock can't save on this phone right now.");
+    bkMode = "restore"; var ta = $("bk-text");
+    ta.removeAttribute("readonly"); ta.value = ""; ta.placeholder = "Paste the backup text here"; ta.hidden = false; $("bk-apply").hidden = false;
+    $("bk-copy").textContent = "Copy a backup";
+    focusQuiet(ta);
+  });
+  $("bk-apply").addEventListener("click", function () {
+    if (bkMode !== "restore" || !S.db) return;
+    var parsed = null;
+    try { parsed = JSON.parse($("bk-text").value.trim()); } catch (e) { parsed = null; }
+    if (!parsed || parsed.app !== "sb-job-clock" || !Array.isArray(parsed.jobs)) return toast("That isn't a Job Clock backup. Paste the whole text, from { to }.");
+    var res;
+    try { var savedAt = Date.parse(parsed.saved); res = S.db.merge(parsed.jobs, Number(parsed.floor) > 0 ? Number(parsed.floor) : 0, isFinite(savedAt) ? savedAt : Date.now()); }
+    catch (e) { return toast(e && e.code === "quota_exceeded" ? "The phone's storage for this page is full, so nothing was added." : "That didn't save, so nothing was added."); }
+    $("bk-text").value = ""; $("bk-text").hidden = true; $("bk-apply").hidden = true; bkMode = "";
+    toast("Added " + res.added + " job" + (res.added === 1 ? "" : "s") + (res.skipped ? ". " + res.skipped + (res.skipped === 1 ? " was" : " were") + " already here or couldn't be read." : "."));
+  });
+
+  setInterval(function () { var j = current(); if (j && j.status === "running") setMeter(elapsed(j, Date.now())); }, 1000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) renderAll(); });
+
+  /* ---------- start up ---------- */
+  function boot() {
+    S.month = dayOf(Date.now()).slice(0, 7);
+    try { var k = localStorage.getItem("sb-job-clock.kind"); if (k && kindLabel(k) !== "Job") S.kind = k; } catch (e) { /* fine without it */ }
+    fillChips("kinds", KINDS); fillChips("f-kind", KINDS); fillChips("f-pay", PAYS.map(function (p) { return [p, p]; }));
+
+    var ua = navigator.userAgent || "";
+    var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var standalone = navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    if (isIOS && !standalone) {
+      $("hint").textContent = "First, put it on your Home Screen: tap the Share button, then Add to Home Screen, and open it from that icon from now on. Jobs saved here in Safari don't carry over to the icon, and Safari can erase them after a week without a visit. To move them, tap Copy a backup here, then Restore from a backup in the icon.";
+      $("hint").hidden = false;
+    }
+
+    if (!storageWorks()) { S.loaded = true; S.problem = "This phone is blocking the page from saving. In Settings, Safari, turn off Block All Cookies, and don't use a Private tab."; renderAll(); return; }
+    var store = makeStore();
+    if (!store.ok) { S.loaded = true; S.problem = "Your saved jobs couldn't be read, so nothing was changed. Tap Copy a backup at the bottom and send it to Claude before adding jobs."; renderAll(); return; }
+    S.db = store;
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(null, function () {}); } catch (e) { /* fine */ }
+    var pull = function () {
+      S.jobs = store.jobs();
+      var f = store.floor();
+      if (f && f !== S.floor) { S.floor = f; if (document.activeElement !== $("floor")) $("floor").value = String(f); }
+      S.loaded = true; renderAll();
+    };
+    store.subscribe(pull); pull();
+  }
+  boot();
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").then(null, function () { /* runs without it, just not offline */ }); });
+  }
+})();
+</script>
+</body>
+</html>
