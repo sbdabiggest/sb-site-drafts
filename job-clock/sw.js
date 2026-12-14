@@ -1,7 +1,7 @@
 /* SB Job Clock (phone copy): keeps the page itself on the phone, so it opens at once, even with weak or no signal.
    Jobs are not here: they live in the page's own storage. Bump CACHE when the page changes;
    a new version shows up the time after it is first fetched. */
-var CACHE = "sb-job-clock-v2";
+var CACHE = "sb-job-clock-v3";
 var FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
